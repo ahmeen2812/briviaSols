@@ -1,0 +1,36 @@
+{
+  "id": "demo-studio-library",
+  "name": "Studio Library",
+  "category": "other-digital-products",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Curated exhibition repository of UI specimens, token scales, and modular blocks.",
+  "description": "Studio Library presents an organised digital specimen archive allowing teams to browse interface components, inspect exact token dimensions, and track curated collection releases.",
+  "audience": "Frontend engineers, creative technologists, and UI studios",
+  "features": [
+    "Filterable specimen catalogue with proportional views",
+    "Live dimension, spacing token, and contrast inspector",
+    "Packaged collection bundles with semantic notes",
+    "Compact mobile specimen viewer for quick lookup"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/05-other-digital-products/demo-studio-library/images/cover.webp",
+    "icon": "/products/05-other-digital-products/demo-studio-library/images/icon.svg",
+    "screenshots": [
+      "/products/05-other-digital-products/demo-studio-library/images/screen-01.webp",
+      "/products/05-other-digital-products/demo-studio-library/images/screen-02.webp",
+      "/products/05-other-digital-products/demo-studio-library/images/screen-03.webp"
+    ],
+    "mobile": "/products/05-other-digital-products/demo-studio-library/images/mobile.webp"
+  }
+}

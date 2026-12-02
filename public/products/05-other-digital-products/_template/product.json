@@ -1,0 +1,35 @@
+{
+  "id": "new-other-digital-products-product",
+  "name": "New Other Digital Product Product",
+  "category": "other-digital-products",
+  "eyebrow": "OTHER DIGITAL PRODUCTS",
+  "tagline": "Clear single-sentence summary of what your product enables.",
+  "description": "Replace this description with real details about the product architecture, workflow, and practical business purpose.",
+  "audience": "Target users and teams",
+  "features": [
+    "First concrete capability",
+    "Second concrete capability",
+    "Third concrete capability"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "draft",
+  "isDemo": false,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/05-other-digital-products/new-other-digital-products-product/images/cover.webp",
+    "icon": "/products/05-other-digital-products/new-other-digital-products-product/images/icon.svg",
+    "screenshots": [
+      "/products/05-other-digital-products/new-other-digital-products-product/images/screen-01.webp",
+      "/products/05-other-digital-products/new-other-digital-products-product/images/screen-02.webp",
+      "/products/05-other-digital-products/new-other-digital-products-product/images/screen-03.webp"
+    ],
+    "mobile": "/products/05-other-digital-products/new-other-digital-products-product/images/mobile.webp"
+  }
+}

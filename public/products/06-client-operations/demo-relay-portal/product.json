@@ -1,0 +1,36 @@
+{
+  "id": "demo-relay-portal",
+  "name": "Relay Client Portal",
+  "category": "client-operations",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Client onboarding milestones, shared approvals, and delivery timelines.",
+  "description": "Relay Client Portal gives service studios a single calm portal for shared deliverables, structured client sign-offs, and transparent milestone handoffs without endless email threads.",
+  "audience": "Agencies, consultancies, and multi-client delivery teams",
+  "features": [
+    "Shared milestone ledger with clear client sign-off states",
+    "Organized deliverable rooms per phase and release",
+    "Direct feedback notes tied to specific project views",
+    "Mobile client status companion for fast approvals"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/06-client-operations/demo-relay-portal/images/cover.webp",
+    "icon": "/products/06-client-operations/demo-relay-portal/images/icon.svg",
+    "screenshots": [
+      "/products/06-client-operations/demo-relay-portal/images/screen-01.webp",
+      "/products/06-client-operations/demo-relay-portal/images/screen-02.webp",
+      "/products/06-client-operations/demo-relay-portal/images/screen-03.webp"
+    ],
+    "mobile": "/products/06-client-operations/demo-relay-portal/images/mobile.webp"
+  }
+}
