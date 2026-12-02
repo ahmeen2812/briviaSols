@@ -44,6 +44,13 @@ export const EmployeeSection: React.FC<EmployeeSectionProps> = ({
     return null;
   }
 
+  // Group into non-mixed rows if both male and female specialists are added later
+  const maleMembers = members.filter((m) => m.gender === "male");
+  const femaleMembers = members.filter((m) => m.gender !== "male");
+  const groups = [maleMembers, femaleMembers].filter((g) => g.length > 0);
+
+  let runningIndex = 0;
+
   return (
     <section
       ref={sectionRef}
@@ -71,19 +78,40 @@ export const EmployeeSection: React.FC<EmployeeSectionProps> = ({
           </h2>
         </div>
 
-        {/* Dynamic Portrait Grid: 4 cols desktop, 3 medium, 2 mobile */}
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
-          {members.map((member, index) => (
-            <TeamMemberCard
-              key={member.id}
-              member={member}
-              variant="employee"
-              isImageAvailable={Boolean(availableImages[member.image])}
-              onSelect={onSelectMember}
-              registerScrollTargets={(targets) => {
-                cardTargetsRef.current[index] = targets;
-              }}
-            />
+        <div className="space-y-10 sm:space-y-12">
+          {groups.map((group, groupIdx) => (
+            <div
+              key={groupIdx}
+              className={
+                group.length === 1
+                  ? "flex justify-center"
+                  : "grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7"
+              }
+            >
+              {group.map((member) => {
+                const idx = runningIndex++;
+                return (
+                  <div
+                    key={member.id}
+                    className={
+                      group.length === 1
+                        ? "w-full max-w-[300px] sm:max-w-[320px]"
+                        : undefined
+                    }
+                  >
+                    <TeamMemberCard
+                      member={member}
+                      variant="employee"
+                      isImageAvailable={Boolean(availableImages[member.image])}
+                      onSelect={onSelectMember}
+                      registerScrollTargets={(targets) => {
+                        cardTargetsRef.current[idx] = targets;
+                      }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
           ))}
         </div>
       </div>

@@ -6,6 +6,7 @@ import { SocialPlatformKey, TeamSocialLinks, getActiveSocialLinks } from "@/conf
 interface SocialLinksRowProps {
   readonly memberName: string;
   readonly socials: TeamSocialLinks;
+  readonly allowedPlatforms?: readonly SocialPlatformKey[];
   readonly variant?: "overlay" | "modal";
   readonly centered?: boolean;
   readonly registerIconRef?: (index: number, el: HTMLAnchorElement | null) => void;
@@ -17,6 +18,8 @@ const PLATFORM_LABELS: Record<SocialPlatformKey, string> = {
   github: "GitHub",
   x: "X",
   instagram: "Instagram",
+  tiktok: "TikTok",
+  facebook: "Facebook",
   fiverr: "Fiverr",
   upwork: "Upwork",
   portfolio: "Portfolio Website",
@@ -66,6 +69,18 @@ const SocialPlatformGlyph: React.FC<{ platform: SocialPlatformKey; className?: s
           <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" />
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
           <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2 6.34 6.34 0 0 0 9.49 21.5a6.34 6.34 0 0 0 6.34-6.34V8.78a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.21z" />
+        </svg>
+      );
+    case "facebook":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z" />
         </svg>
       );
     case "fiverr":
@@ -121,12 +136,13 @@ const SocialPlatformGlyph: React.FC<{ platform: SocialPlatformKey; className?: s
 export const SocialLinksRow: React.FC<SocialLinksRowProps> = ({
   memberName,
   socials,
+  allowedPlatforms,
   variant = "overlay",
   centered = false,
   registerIconRef,
   className = "",
 }) => {
-  const activeLinks = getActiveSocialLinks(socials);
+  const activeLinks = getActiveSocialLinks(socials, allowedPlatforms);
 
   if (activeLinks.length === 0) {
     return null;

@@ -95,36 +95,13 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
       className="relative w-full overflow-x-clip bg-[#F4F7FC]"
     >
       {/* SECTION 1 — CASE STUDY INTRODUCTION */}
-      <section className="relative w-full bg-[#F4F7FC] pt-3 sm:pt-5 pb-12 sm:pb-16 border-b border-[#DCE5F2]">
+      <section className="relative w-full bg-[#F4F7FC] pt-5 sm:pt-7 pb-12 sm:pb-16 border-b border-[#DCE5F2]">
         <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:px-8">
-          {/* Breadcrumb Navigation */}
-          <nav
-            ref={(el) => {
-              heroItemRefs.current[0] = el;
-            }}
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#64748B] will-change-transform"
-          >
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 text-[#06162C] hover:text-[#0A5FD7] transition-colors"
-            >
-              <span aria-hidden="true">←</span>
-              <span>Work Archive</span>
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#0A5FD7]">{project.category}</span>
-            <span aria-hidden="true">/</span>
-            <span className="truncate max-w-[240px] sm:max-w-none">
-              {project.title}
-            </span>
-          </nav>
-
           {/* Header Grid */}
-          <div className="mt-6 sm:mt-8 max-w-[900px]">
+          <div className="max-w-[900px]">
             <div
               ref={(el) => {
-                heroItemRefs.current[1] = el;
+                heroItemRefs.current[0] = el;
               }}
               className="flex flex-wrap items-center gap-3 will-change-transform"
             >
@@ -412,9 +389,14 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                     src={item.src}
                     alt={item.alt}
                     fill
+                    unoptimized
                     loading="lazy"
                     sizes="(max-width: 768px) 94vw, 560px"
-                    className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/gal:scale-[1.02]"
+                    className={`${
+                      project.categoryId === "google-ads"
+                        ? "object-contain"
+                        : "object-cover object-top"
+                    } transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/gal:scale-[1.02]`}
                   />
                   <span
                     aria-hidden="true"

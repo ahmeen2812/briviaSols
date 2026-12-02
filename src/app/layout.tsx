@@ -2,12 +2,89 @@ import type { Metadata, Viewport } from "next";
 import { fontSans, fontMono } from "@/config/fonts";
 import { Navbar } from "@/components/navigation/Navbar";
 import { MotionReadyHandler } from "@/components/shared/MotionReadyHandler";
+import { FloatingContactDock } from "@/components/shared/contact-dock";
 import "./globals.css";
 
+import { SITE_URL, buildSiteWideSeoJsonLd } from "@/lib/seoSchema";
+
 export const metadata: Metadata = {
-  title: "Brivya Solutions | We build digital products. We acquire customers. We automate growth.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Brivya Solutions | Digital Products, Web Engineering, Ads & AI Automation",
+    template: "%s | Brivya Solutions",
+  },
   description:
-    "Brivya Solutions is a digital product studio and customer acquisition agency engineering web platforms, Google Ads, Meta Ads, and automation pipelines.",
+    "Brivya Solutions — founded by CEO Ahmed Touqeer Raan and COO Aqsa Imran — engineers custom websites, SaaS platforms, Google & Meta Ads, AI automation, cloud systems, and Office & Google add-ons.",
+  applicationName: "Brivya Solutions",
+  keywords: [
+    "Brivya Solutions",
+    "Ahmed Touqeer Raan",
+    "Ahmed Touqeer",
+    "Touqeer Raan",
+    "Ahmed Raan",
+    "Ahmed",
+    "Ahmed Touqeer Raan CEO Brivya Solutions",
+    "Ahmed Touqeer Raan Full-Stack Developer",
+    "Ahmed Touqeer Raan Frontend Developer",
+    "Ahmed Touqeer Raan AI Agents",
+    "Ahmed Touqeer Raan AI Automation",
+    "Aqsa Imran Brivya Solutions",
+    "Web Development & Custom Software",
+    "Google Ads Performance Marketing",
+    "Meta Ads Agency",
+    "AI & Business Automation",
+    "Google Workspace Add-ons Development",
+    "Microsoft Office Add-in Development",
+    "Cloud & Technology Solutions",
+  ],
+  authors: [
+    {
+      name: "Ahmed Touqeer Raan",
+      url: "https://www.linkedin.com/in/ahmed-touqeer-raan-4105503a7/",
+    },
+  ],
+  creator: "Ahmed Touqeer Raan",
+  publisher: "Brivya Solutions",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Brivya Solutions",
+    url: SITE_URL,
+    title:
+      "Brivya Solutions | We build digital products. We acquire customers. We automate growth.",
+    description:
+      "Founded by CEO Ahmed Touqeer Raan, Brivya Solutions engineers modern web platforms, paid customer acquisition campaigns, AI automation systems, and workspace add-ons.",
+    images: [
+      {
+        url: "/images/Brivya Solutions Brand Identity Board.png",
+        width: 1200,
+        height: 630,
+        alt: "Brivya Solutions — Digital Product & Growth Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@ahmedtouqeerr",
+    title: "Brivya Solutions | Digital Products, Ads & AI Automation",
+    description:
+      "Digital product studio and customer acquisition engineering agency led by Founder & CEO Ahmed Touqeer Raan.",
+    images: ["/images/Brivya Solutions Brand Identity Board.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -69,6 +146,14 @@ export default function RootLayout({
         `}</style>
       </head>
       <body className="min-h-screen bg-[#F4F7FC] font-sans text-[#06162C]">
+        {/* Global Organization, CEO Knowledge-Graph & Sitelink Navigation Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildSiteWideSeoJsonLd()),
+          }}
+        />
+
         {/* Lifecycle synchronization handler */}
         <MotionReadyHandler />
 
@@ -77,6 +162,9 @@ export default function RootLayout({
 
         {/* Page Content Viewport */}
         <main className="relative pt-28 sm:pt-32">{children}</main>
+
+        {/* Global Right-Edge Architectural Contact Dock */}
+        <FloatingContactDock />
       </body>
     </html>
   );

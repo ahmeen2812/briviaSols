@@ -2,47 +2,65 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { WORK_PAGE_CONTENT, Project } from "@/data/projects";
+import { WORK_PAGE_CONTENT } from "@/data/projects";
 import { useIsomorphicLayoutEffect } from "@/components/shared/useIsomorphicLayoutEffect";
 import { initWorkHeroAnimation } from "./animations/workAnimations";
 
 export interface WorkHeroProps {
-  readonly primaryProject: Project;
-  readonly secondaryProject: Project;
+  readonly primaryImageSrc: string;
+  readonly primaryImageAlt: string;
+  readonly secondaryImageSrc: string;
+  readonly secondaryImageAlt: string;
+  readonly tertiaryImageSrc: string;
+  readonly tertiaryImageAlt: string;
 }
 
 export const WorkHero: React.FC<WorkHeroProps> = ({
-  primaryProject,
-  secondaryProject,
+  primaryImageSrc,
+  primaryImageAlt,
+  secondaryImageSrc,
+  secondaryImageAlt,
+  tertiaryImageSrc,
+  tertiaryImageAlt,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const eyebrowRef = useRef<HTMLDivElement | null>(null);
   const headlineLineRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const blueAccentMaskRef = useRef<HTMLSpanElement | null>(null);
   const descRef = useRef<HTMLParagraphElement | null>(null);
   const exploreLinkRef = useRef<HTMLAnchorElement | null>(null);
   const primaryMaskRef = useRef<HTMLDivElement | null>(null);
   const primaryImgRef = useRef<HTMLDivElement | null>(null);
   const secondaryCardRef = useRef<HTMLDivElement | null>(null);
-  const captionRef = useRef<HTMLDivElement | null>(null);
-  const scrollCueRef = useRef<HTMLDivElement | null>(null);
+  const secondaryImgRef = useRef<HTMLDivElement | null>(null);
+  const tertiaryCardRef = useRef<HTMLDivElement | null>(null);
+  const tertiaryImgRef = useRef<HTMLDivElement | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (!sectionRef.current) return;
+    const root = sectionRef.current;
+    if (!root) return;
+
     const validLines = headlineLineRefs.current.filter(
       (el): el is HTMLSpanElement => Boolean(el)
     );
+    const textSlideGroups = Array.from(
+      root.querySelectorAll<SVGElement | HTMLElement>("[data-hero-text-slide]")
+    );
 
     const ctx = initWorkHeroAnimation({
-      section: sectionRef.current,
+      section: root,
       eyebrow: eyebrowRef.current,
       headlineLines: validLines,
+      blueAccentMask: blueAccentMaskRef.current,
       description: descRef.current,
       exploreLink: exploreLinkRef.current,
       primaryMask: primaryMaskRef.current,
       primaryImg: primaryImgRef.current,
       secondaryCard: secondaryCardRef.current,
-      caption: captionRef.current,
-      scrollCue: scrollCueRef.current,
+      secondaryImg: secondaryImgRef.current,
+      tertiaryCard: tertiaryCardRef.current,
+      tertiaryImg: tertiaryImgRef.current,
+      textSlideGroups,
     });
 
     return () => {
@@ -52,9 +70,9 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
 
   const handleExploreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const archiveEl = document.getElementById("work-archive");
-    if (archiveEl) {
-      archiveEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = document.getElementById("work-disciplines");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -63,20 +81,200 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
       id="work-hero"
       ref={sectionRef}
       aria-labelledby="work-hero-heading"
-      className="relative w-full bg-[#F4F7FC] border-b border-[#DCE5F2] pt-2 pb-10 sm:pt-4 sm:pb-12 lg:pb-14 select-none overflow-x-clip"
+      className="relative w-full min-h-[100svh] -mt-28 sm:-mt-32 pt-28 sm:pt-32 pb-10 sm:pb-14 flex items-center select-none"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center min-h-[54svh] lg:min-h-[60svh]">
-          {/* LEFT COLUMN: Editorial Title, Description & Text Navigation Link */}
-          <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <div
-              ref={eyebrowRef}
-              className="inline-flex items-center gap-2.5 will-change-transform"
+      {/*
+        HERO BACKGROUND LAYER:
+        Overflow stays vertically visible (overflow="visible") so lower diagonals extend
+        uninterrupted across the Hero bottom into Selected Work and exit cleanly off-screen.
+      */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        {/* DESKTOP & TABLET (>= 768px): 3 Distinct Diagonal Typographic Bands */}
+        <svg
+          viewBox="0 0 1440 820"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          overflow="visible"
+          className="hidden md:block h-full w-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id="heroDiagCobalt" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="rgba(10, 95, 215, 0.03)" />
+              <stop offset="48%" stopColor="rgba(10, 95, 215, 0.14)" />
+              <stop offset="100%" stopColor="rgba(10, 95, 215, 0.03)" />
+            </linearGradient>
+            <linearGradient id="heroDiagInk" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="rgba(6, 22, 44, 0.025)" />
+              <stop offset="50%" stopColor="rgba(6, 22, 44, 0.11)" />
+              <stop offset="100%" stopColor="rgba(6, 22, 44, 0.025)" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Upper Band (Top-Left -> Top-Right above headline & right cards) */}
+          <path
+            id="desk-hero-upper"
+            d="M -240 202 L 1680 96"
+            stroke="url(#heroDiagCobalt)"
+            strokeWidth="1.15"
+          />
+          <g data-hero-text-slide="desk-upper" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[9.5px] uppercase tracking-[0.26em]"
+              fill="rgba(10, 95, 215, 0.25)"
+              dy="-7"
             >
-              <span
-                aria-hidden="true"
-                className="h-[1.5px] w-5 bg-[#0A5FD7] inline-block"
-              />
+              <textPath href="#desk-hero-upper" startOffset="12%">
+                BRIVYA SOLUTIONS · DIGITAL PRODUCTS · CONNECTED SYSTEMS · SOFTWARE ARCHITECTURE ·
+              </textPath>
+            </text>
+          </g>
+
+          {/* 2. Lower-Left to Next-Section Right Band (Text on both Hero left and Selected Work right extension) */}
+          <path
+            id="desk-hero-lower"
+            d="M -240 648 L 1780 888"
+            stroke="url(#heroDiagInk)"
+            strokeWidth="1.1"
+          />
+          <g data-hero-text-slide="desk-lower" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[9.5px] uppercase tracking-[0.26em]"
+              fill="rgba(6, 22, 44, 0.23)"
+              dy="-7"
+            >
+              <textPath href="#desk-hero-lower" startOffset="7%">
+                DIGITAL EXPERIENCES · SOFTWARE ARCHITECTURE · AUTOMATION ·
+              </textPath>
+            </text>
+            <text
+              className="font-mono text-[9.5px] uppercase tracking-[0.26em]"
+              fill="rgba(6, 22, 44, 0.21)"
+              dy="-7"
+            >
+              <textPath href="#desk-hero-lower" startOffset="48%">
+                BRIVYA SOLUTIONS · DIGITAL PRODUCTS ·
+              </textPath>
+            </text>
+          </g>
+
+          {/* 3. Full Cross-Boundary Rising Diagonal (Text along Selected Work left extension & Hero right flank) */}
+          <path
+            id="desk-hero-right"
+            d="M -280 1105 L 1720 455"
+            stroke="url(#heroDiagCobalt)"
+            strokeWidth="1.05"
+          />
+          <g data-hero-text-slide="desk-right" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[9.5px] uppercase tracking-[0.26em]"
+              fill="rgba(10, 95, 215, 0.21)"
+              dy="-7"
+            >
+              <textPath href="#desk-hero-right" startOffset="12%">
+                DIGITAL INNOVATION · CREATIVE ENGINEERING · CUSTOM SOFTWARE ·
+              </textPath>
+            </text>
+            <text
+              className="font-mono text-[9.5px] uppercase tracking-[0.26em]"
+              fill="rgba(10, 95, 215, 0.23)"
+              dy="-7"
+            >
+              <textPath href="#desk-hero-right" startOffset="58%">
+                SELECTED WORK · CREATIVE SYSTEMS · BUILT TO WORK ·
+              </textPath>
+            </text>
+          </g>
+        </svg>
+
+        {/* MOBILE (< 768px): 3 Distinct, Cleanly Spaced Typographic Lines */}
+        <svg
+          viewBox="0 0 390 844"
+          preserveAspectRatio="xMidYMid slice"
+          fill="none"
+          overflow="visible"
+          className="md:hidden h-full w-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id="mobDiagCobalt" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="rgba(10, 95, 215, 0.04)" />
+              <stop offset="50%" stopColor="rgba(10, 95, 215, 0.16)" />
+              <stop offset="100%" stopColor="rgba(10, 95, 215, 0.04)" />
+            </linearGradient>
+            <linearGradient id="mobDiagInk" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="rgba(6, 22, 44, 0.03)" />
+              <stop offset="50%" stopColor="rgba(6, 22, 44, 0.12)" />
+              <stop offset="100%" stopColor="rgba(6, 22, 44, 0.03)" />
+            </linearGradient>
+          </defs>
+
+          {/* 1. Upper Sky Band (Above Eyebrow) */}
+          <path
+            id="mob-hero-top"
+            d="M -110 170 L 500 120"
+            stroke="url(#mobDiagCobalt)"
+            strokeWidth="1"
+          />
+          <g data-hero-text-slide="mob-top" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[8.5px] uppercase tracking-[0.24em]"
+              fill="rgba(10, 95, 215, 0.27)"
+              dy="-6"
+            >
+              <textPath href="#mob-hero-top" startOffset="12%">
+                BRIVYA SOLUTIONS · DIGITAL PRODUCTS · CONNECTED SYSTEMS ·
+              </textPath>
+            </text>
+          </g>
+
+          {/* 2. Mid Gap Band (Between Explore Link and Project Visual) */}
+          <path
+            id="mob-hero-mid"
+            d="M -110 478 L 500 524"
+            stroke="url(#mobDiagInk)"
+            strokeWidth="1"
+          />
+          <g data-hero-text-slide="mob-mid" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[8.5px] uppercase tracking-[0.24em]"
+              fill="rgba(6, 22, 44, 0.24)"
+              dy="-6"
+            >
+              <textPath href="#mob-hero-mid" startOffset="14%">
+                DIGITAL EXPERIENCES · SOFTWARE ARCHITECTURE · AUTOMATION ·
+              </textPath>
+            </text>
+          </g>
+
+          {/* 3. Bottom Open Margin (Below Project Visual) */}
+          <path
+            id="mob-hero-bot"
+            d="M -110 792 L 500 742"
+            stroke="url(#mobDiagCobalt)"
+            strokeWidth="1"
+          />
+          <g data-hero-text-slide="mob-bot" style={{ willChange: "transform" }}>
+            <text
+              className="font-mono text-[8.5px] uppercase tracking-[0.24em]"
+              fill="rgba(10, 95, 215, 0.26)"
+              dy="-6"
+            >
+              <textPath href="#mob-hero-bot" startOffset="14%">
+                SELECTED WORK · CREATIVE SYSTEMS · BUILT TO WORK ·
+              </textPath>
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* FOREGROUND HERO CONTENT */}
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-12 items-center">
+          {/* LEFT COLUMN: Editorial Introduction */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left">
+            <div ref={eyebrowRef} className="will-change-transform">
               <span className="font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0A5FD7]">
                 {WORK_PAGE_CONTENT.hero.eyebrow}
               </span>
@@ -84,7 +282,7 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
 
             <h1
               id="work-hero-heading"
-              className="mt-4 sm:mt-5 font-sans text-[36px] sm:text-[46px] lg:text-[50px] xl:text-[56px] font-bold tracking-[-0.036em] leading-[1.06] text-[#06162C]"
+              className="mt-4 sm:mt-5 font-sans text-[38px] sm:text-[48px] lg:text-[52px] xl:text-[58px] font-bold tracking-[-0.036em] leading-[1.06] text-[#06162C]"
             >
               <span className="block overflow-hidden pb-0.5">
                 <span
@@ -93,14 +291,22 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
                   }}
                   className="block will-change-transform"
                 >
-                  Where ideas become
+                  Where ideas
                 </span>
               </span>
-              <span className="block overflow-hidden pb-1">
+              <span className="block overflow-hidden pb-0.5">
                 <span
                   ref={(el) => {
                     headlineLineRefs.current[1] = el;
                   }}
+                  className="block will-change-transform"
+                >
+                  become
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <span
+                  ref={blueAccentMaskRef}
                   className="block text-[#0A5FD7] will-change-transform"
                 >
                   working systems.
@@ -110,16 +316,16 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
 
             <p
               ref={descRef}
-              className="mt-4 sm:mt-5 font-sans text-[15px] sm:text-[16.5px] leading-[1.68] text-[#475569] max-w-[490px] font-normal will-change-transform"
+              className="mt-5 sm:mt-6 font-sans text-[15.5px] sm:text-[16.5px] leading-[1.72] text-[#475569] max-w-[490px] font-normal will-change-transform"
             >
               {WORK_PAGE_CONTENT.hero.description}
             </p>
 
             <a
               ref={exploreLinkRef}
-              href="#work-archive"
+              href="#work-disciplines"
               onClick={handleExploreClick}
-              className="group/explore mt-6 sm:mt-7 inline-flex items-center gap-2.5 font-sans text-[14px] sm:text-[14.5px] font-semibold text-[#06162C] hover:text-[#0A5FD7] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7] rounded-xs will-change-transform"
+              className="group/explore mt-7 sm:mt-8 inline-flex items-center gap-2.5 font-sans text-[14.5px] font-semibold text-[#06162C] hover:text-[#0A5FD7] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7] rounded-xs will-change-transform"
             >
               <span className="border-b border-[#06162C]/30 group-hover/explore:border-[#0A5FD7] pb-0.5 transition-colors">
                 {WORK_PAGE_CONTENT.hero.ctaLinkLabel}
@@ -141,70 +347,64 @@ export const WorkHero: React.FC<WorkHeroProps> = ({
             </a>
           </div>
 
-          {/* RIGHT COLUMN: Composed Real Project Screenshot Preview (Zero Mockups / Orbiting Icons) */}
+          {/* RIGHT COLUMN: Layered 3-Visual Studio Composition */}
           <div className="lg:col-span-7 relative">
-            <div className="relative pb-4 sm:pb-7 lg:pl-4">
-              {/* Primary Showcase Frame */}
+            <div className="relative pt-4 pb-6 sm:pt-10 sm:pb-12 sm:pl-9 sm:pr-7 lg:pl-11 lg:pr-8">
+              {/* Primary Central-Right Dashboard Visual */}
               <div
                 ref={primaryMaskRef}
-                className="relative w-full aspect-[16/9] overflow-hidden rounded-xl border border-[#CEDBE9] bg-white shadow-[0_24px_60px_-24px_rgba(6,22,44,0.28)]"
+                className="relative z-10 w-full aspect-[16/9] overflow-hidden rounded-xl border border-[#CEDBE9] bg-white shadow-[0_28px_68px_-26px_rgba(6,22,44,0.28)] will-change-transform"
               >
-                <div ref={primaryImgRef} className="relative w-full h-full">
+                <div ref={primaryImgRef} className="relative w-full h-full will-change-transform">
                   <Image
-                    src={primaryProject.coverImage}
-                    alt={primaryProject.coverAlt}
+                    src={primaryImageSrc}
+                    alt={primaryImageAlt}
                     fill
+                    unoptimized
                     priority
-                    sizes="(max-width: 1024px) 100vw, 760px"
+                    sizes="(max-width: 1024px) 100vw, 720px"
                     className="object-cover object-top"
                   />
                 </div>
               </div>
 
-              {/* Restrained Secondary Overlapping Preview Frame (Desktop & Tablet) */}
+              {/* Upper-Right Layered SaaS Visual (Overlapping Top-Right Corner) */}
+              <div
+                ref={tertiaryCardRef}
+                className="hidden sm:block absolute top-0 right-0 z-20 w-[36%] max-w-[255px] aspect-[16/9] overflow-hidden rounded-lg border border-[#CEDBE9] bg-white shadow-[0_20px_44px_-14px_rgba(6,22,44,0.24)] ring-1 ring-white/80 will-change-transform"
+              >
+                <div ref={tertiaryImgRef} className="relative w-full h-full will-change-transform">
+                  <Image
+                    src={tertiaryImageSrc}
+                    alt={tertiaryImageAlt}
+                    fill
+                    unoptimized
+                    priority
+                    sizes="255px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              {/* Bottom-Left Supporting Preview (Overlapping Bottom-Left Corner) */}
               <div
                 ref={secondaryCardRef}
-                className="hidden sm:block absolute -bottom-1 left-0 lg:-left-2 w-[42%] max-w-[300px] aspect-[16/9] overflow-hidden rounded-lg border border-[#CEDBE9] bg-white shadow-[0_18px_40px_-14px_rgba(6,22,44,0.28)] will-change-transform"
+                className="hidden sm:block absolute bottom-0 left-0 z-20 w-[43%] max-w-[305px] aspect-[16/9] overflow-hidden rounded-lg border border-[#CEDBE9] bg-white shadow-[0_22px_48px_-16px_rgba(6,22,44,0.3)] ring-1 ring-white/80 will-change-transform"
               >
-                <Image
-                  src={secondaryProject.coverImage}
-                  alt={secondaryProject.coverAlt}
-                  fill
-                  sizes="300px"
-                  className="object-cover object-top"
-                />
+                <div ref={secondaryImgRef} className="relative w-full h-full will-change-transform">
+                  <Image
+                    src={secondaryImageSrc}
+                    alt={secondaryImageAlt}
+                    fill
+                    unoptimized
+                    priority
+                    sizes="305px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
-
-            {/* Minimal Portfolio Preview Caption */}
-            <div
-              ref={captionRef}
-              className="mt-2 sm:mt-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-mono text-[#64748B] will-change-transform"
-            >
-              <span>
-                {primaryProject.title} · {secondaryProject.title}
-              </span>
-              <span className="text-[#0A5FD7] font-medium">
-                {primaryProject.year} Portfolio Archive
-              </span>
-            </div>
           </div>
-        </div>
-
-        {/* Subtle Bottom Transition Cue Leading Into Archive */}
-        <div
-          ref={scrollCueRef}
-          className="mt-6 sm:mt-8 pt-4 border-t border-[#DCE5F2]/80 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#64748B] will-change-transform"
-        >
-          <span>{WORK_PAGE_CONTENT.hero.scrollHint}</span>
-          <a
-            href="#work-archive"
-            onClick={handleExploreClick}
-            className="inline-flex items-center gap-1.5 text-[#06162C] hover:text-[#0A5FD7] transition-colors"
-          >
-            <span>Scroll to index</span>
-            <span aria-hidden="true">↓</span>
-          </a>
         </div>
       </div>
     </section>

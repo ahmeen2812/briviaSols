@@ -237,13 +237,21 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
         {/* RIGHT COLUMN: Independently Scrollable Biography + Centered Bottom Social Footer */}
         <div className="md:col-span-7 flex flex-col justify-between md:max-h-[88vh] md:overflow-hidden bg-white">
           <div className="md:flex-1 md:overflow-y-auto px-6 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 md:px-10 md:pt-10 md:pb-6">
+            {member.id === "ahmed-toqeer-r" && (
+              <p className="mb-1.5 font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-[#0A5FD7]">
+                About Our CEO
+              </p>
+            )}
+
             {/* Name */}
             <h2
               id="team-modal-name"
               ref={(el) => {
                 contentRefs.current[0] = el;
               }}
-              className={`${styles.editorialSerif} text-[32px] sm:text-[38px] md:text-[42px] font-medium tracking-[-0.02em] leading-[1.06] text-[#18181B] pr-10`}
+              className={`${
+                member.id === "ahmed-toqeer-r" ? "font-sans font-semibold" : styles.editorialSerif
+              } text-[32px] sm:text-[38px] md:text-[42px] tracking-[-0.02em] leading-[1.06] text-[#18181B] pr-10`}
             >
               {member.name}
             </h2>

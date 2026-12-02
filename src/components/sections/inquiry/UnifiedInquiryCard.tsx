@@ -35,7 +35,12 @@ export const UnifiedInquiryCard: React.FC = () => {
 
   const [errors, setErrors] = useState<InquiryFormErrors>({});
   const [imageError, setImageError] = useState(false);
-  const [isDemoValidated, setIsDemoValidated] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "sent" | "handoff" | "error";
+    text: string;
+    mailtoUrl?: string;
+  } | null>(null);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   // Structural Target References
@@ -126,10 +131,58 @@ export const UnifiedInquiryCard: React.FC = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) {
-      setIsDemoValidated(true);
+    if (!validate() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const endpoint = SITE_CONTACT.channels.formspreeEndpoint;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formState.fullName.trim(),
+          email: formState.email.trim(),
+          projectType: formState.projectType,
+          _subject: `Brivya Project Inquiry (${formState.projectType}) — ${formState.fullName.trim()}`,
+          message: formState.message.trim(),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        errors?: Array<{ message?: string }>;
+      };
+
+      if (!res.ok) {
+        const msg =
+          data.errors?.map((err) => err.message).filter(Boolean).join(" ") ||
+          "Could not send your inquiry. Please try again.";
+        setSubmitStatus({
+          type: "error",
+          text: msg,
+        });
+        return;
+      }
+
+      setSubmitStatus({
+        type: "sent",
+        text: `Thank you! Your inquiry has been sent directly to ${SITE_CONTACT.channels.email}. Our team will get back to you within 24 hours.`,
+      });
+      setFormState({ fullName: "", email: "", projectType: "", message: "" });
+    } catch {
+      setSubmitStatus({
+        type: "error",
+        text: `Network error while sending. Please email us directly at ${SITE_CONTACT.channels.email}.`,
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -223,15 +276,37 @@ export const UnifiedInquiryCard: React.FC = () => {
               </h2>
             </div>
 
-            {/* Demo Validation Banner */}
-            {isDemoValidated && (
-              <div className="mb-5 rounded-xl border border-blue-200 bg-white/85 p-3.5 text-left shadow-2xs">
-                <span className="text-xs font-semibold text-[#0A5FD7] block">
-                  ● Form Input Validated
+            {/* Submission Status Banner */}
+            {submitStatus && (
+              <div
+                className={`mb-5 rounded-xl border p-3.5 text-left shadow-2xs ${
+                  submitStatus.type === "error"
+                    ? "border-red-200 bg-red-50/90"
+                    : "border-blue-200 bg-white/90"
+                }`}
+              >
+                <span
+                  className={`text-xs font-semibold block ${
+                    submitStatus.type === "error" ? "text-red-600" : "text-[#0A5FD7]"
+                  }`}
+                >
+                  {submitStatus.type === "sent"
+                    ? "● Inquiry Sent Successfully"
+                    : submitStatus.type === "handoff"
+                      ? "● Inquiry Ready for Direct Email"
+                      : "● Submission Notice"}
                 </span>
                 <span className="text-[11.5px] text-[#475569] leading-relaxed block mt-0.5">
-                  Client validation passed. Direct submission service will be connected in subsequent phase.
+                  {submitStatus.text}
                 </span>
+                {submitStatus.mailtoUrl && (
+                  <a
+                    href={submitStatus.mailtoUrl}
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#0A5FD7] px-3 py-1.5 font-sans text-[11.5px] font-semibold text-white hover:bg-[#06162C] transition-colors"
+                  >
+                    <span>Send via Email Client →</span>
+                  </a>
+                )}
               </div>
             )}
 
@@ -351,10 +426,11 @@ export const UnifiedInquiryCard: React.FC = () => {
                 {/* Primary Button */}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   onMouseEnter={() => animateKineticArrowHorizontal(primaryArrowRef.current)}
-                  className="group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#061B3A] via-[#072B5E] to-[#0A5FD7] px-7 py-3.5 font-sans text-sm font-semibold text-white shadow-[0_4px_16px_-2px_rgba(6,27,58,0.35)] transition-all duration-300 hover:shadow-[0_8px_25px_-2px_rgba(10,95,215,0.45)] hover:scale-[1.01] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7]"
+                  className="group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#061B3A] via-[#072B5E] to-[#0A5FD7] px-7 py-3.5 font-sans text-sm font-semibold text-white shadow-[0_4px_16px_-2px_rgba(6,27,58,0.35)] transition-all duration-300 hover:shadow-[0_8px_25px_-2px_rgba(10,95,215,0.45)] hover:scale-[1.01] active:scale-[0.98] disabled:opacity-65 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7]"
                 >
-                  <span>{form.submitButtonText}</span>
+                  <span>{isSubmitting ? "Sending..." : form.submitButtonText}</span>
                   <span className="relative flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center overflow-hidden">
                     <svg
                       ref={primaryArrowRef}

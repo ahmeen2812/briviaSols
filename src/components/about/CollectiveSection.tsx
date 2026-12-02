@@ -56,21 +56,21 @@ export const CollectiveSection: React.FC<CollectiveSectionProps> = ({ isImageAva
         </div>
       </div>
 
-      {/* Full-Width Collective Team Photograph */}
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 md:px-8">
+      {/* Full-Width Brand Banner / Collective Photograph (Uncropped Contain Fit) */}
+      <div className="relative z-10 mx-auto w-full max-w-[1160px] px-4 sm:px-6 md:px-8">
         <div
           ref={mediaFrameRef}
-          className="relative w-full aspect-[16/10] sm:aspect-[2/1] rounded-2xl border border-[#18181B]/10 bg-[#EFECE6] shadow-[0_24px_60px_-18px_rgba(6,22,44,0.12)] overflow-hidden will-change-transform"
+          className="relative w-full aspect-[21/9] sm:aspect-[2.5/1] rounded-2xl border border-[#DCE5F2] bg-white p-5 sm:p-8 md:p-10 shadow-[0_24px_60px_-18px_rgba(6,22,44,0.10)] overflow-hidden will-change-transform"
         >
           <div ref={mediaInnerRef} className="w-full h-full will-change-transform">
             <TeamImageFrame
               src={image}
               alt={imageAlt}
               variant="collective"
-              fitMode="cover"
-              objectPosition="50% 35%"
+              fitMode="contain"
+              objectPosition="50% 50%"
               isAvailable={isImageAvailable}
-              sizes="(max-width: 768px) 96vw, (max-width: 1400px) 92vw, 1360px"
+              sizes="(max-width: 768px) 94vw, (max-width: 1280px) 90vw, 1160px"
             />
           </div>
         </div>

@@ -212,37 +212,44 @@ export function initTeamSectionAnimation(targets: TeamSectionAnimationTargets): 
       );
     }
 
-    // 2. Sequential one-by-one portrait reveals (1.15s each, 0.18s stagger)
-    const staggerGap = 0.18;
+    // 2. Sequential one-by-one GPU-composited portrait reveals (zero clipPath/blur lag)
+    const staggerGap = 0.12;
     photoFrames.forEach((photo, idx) => {
-      const startAt = 0.16 + idx * staggerGap;
+      const startAt = 0.1 + idx * staggerGap;
       tl.fromTo(
         photo,
         {
           autoAlpha: 0,
-          y: 30,
-          scale: 0.97,
-          clipPath: "inset(8% 0% 0% 0% round 6px)",
+          y: 24,
+          scale: 0.98,
         },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          clipPath: "inset(0% 0% 0% 0% round 6px)",
-          duration: 1.15,
+          duration: 0.72,
           ease: "power3.out",
+          force3D: true,
+          clearProps: "transform,willChange",
         },
         startAt
       );
     });
 
-    // 3. Names & designations follow each photo (0.65s)
+    // 3. Names & designations follow each photo smoothly
     captions.forEach((caption, idx) => {
-      const startAt = 0.42 + idx * staggerGap;
+      const startAt = 0.24 + idx * staggerGap;
       tl.fromTo(
         caption,
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.65, ease: "power3.out" },
+        { autoAlpha: 0, y: 14 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.56,
+          ease: "power3.out",
+          force3D: true,
+          clearProps: "transform,willChange",
+        },
         startAt
       );
     });
@@ -352,15 +359,17 @@ export function initCollectiveSectionAnimation(targets: CollectiveSectionTargets
         targets.mediaFrame,
         {
           autoAlpha: 0,
-          clipPath: "inset(8% 3% 8% 3% round 16px)",
-          y: 30,
+          y: 26,
+          scale: 0.985,
         },
         {
           autoAlpha: 1,
-          clipPath: "inset(0% 0% 0% 0% round 16px)",
           y: 0,
-          duration: 1.25,
+          scale: 1,
+          duration: 0.85,
           ease: "power3.out",
+          force3D: true,
+          clearProps: "transform,willChange",
         },
         0
       );
@@ -369,8 +378,14 @@ export function initCollectiveSectionAnimation(targets: CollectiveSectionTargets
     if (targets.mediaInner) {
       tl.fromTo(
         targets.mediaInner,
-        { scale: 1.07 },
-        { scale: 1, duration: 1.35, ease: "power2.out" },
+        { scale: 1.04 },
+        {
+          scale: 1,
+          duration: 0.95,
+          ease: "power2.out",
+          force3D: true,
+          clearProps: "transform",
+        },
         0
       );
     }
@@ -740,45 +755,37 @@ export function initLeadershipFounderTimeline(
     }
 
     const isDesktop = typeof window !== "undefined" && window.innerWidth >= 640;
-    const baseOffset = isDesktop ? targets.delaySec ?? 0 : 0;
-
-    // Stage 1 initial directional mask & subtle blur/scale setup
-    const fromClip =
-      targets.direction === "ltr"
-        ? "inset(0% 100% 0% 0% round 6px)"
-        : "inset(0% 0% 0% 100% round 6px)";
-    const toClip = "inset(0% 0% 0% 0% round 6px)";
-
-    const frameFromClip =
-      targets.direction === "ltr"
-        ? "inset(0% 100% 100% 0% round 8px)"
-        : "inset(0% 0% 100% 100% round 8px)";
-    const frameToClip = "inset(0% 0% 0% 0% round 8px)";
+    const baseOffset = isDesktop ? (targets.delaySec ?? 0) * 0.7 : 0;
+    const slideX = targets.direction === "ltr" ? -24 : 24;
 
     const tl = gsap.timeline({
       defaults: { ease: "power3.out" },
       scrollTrigger: {
         trigger: targets.card,
-        start: isDesktop ? "top 78%" : "top 84%",
-        toggleActions: "play none none reverse",
-        invalidateOnRefresh: true,
+        start: isDesktop ? "top 82%" : "top 88%",
+        once: true,
+        fastScrollEnd: true,
       },
     });
 
-    // Stage 1 — Directional photograph mask reveal + clarity focus settle (1.25s)
+    // Stage 1 — Pure GPU-composited portrait reveal (zero filter blur / clipPath repaints)
     tl.fromTo(
       targets.maskWrapper,
       {
-        clipPath: fromClip,
-        autoAlpha: 0.92,
-        filter: "blur(5px)",
+        x: slideX,
+        y: 22,
+        scale: 0.97,
+        autoAlpha: 0,
       },
       {
-        clipPath: toClip,
+        x: 0,
+        y: 0,
+        scale: 1,
         autoAlpha: 1,
-        filter: "blur(0px)",
-        duration: 1.32,
-        ease: "power3.inOut",
+        duration: 0.78,
+        ease: "power3.out",
+        force3D: true,
+        clearProps: "transform,willChange",
       },
       baseOffset
     );
@@ -786,79 +793,70 @@ export function initLeadershipFounderTimeline(
     if (targets.innerImg) {
       tl.fromTo(
         targets.innerImg,
-        { scale: 1.06 },
+        { scale: 1.04 },
         {
           scale: 1,
-          duration: 1.25,
+          duration: 0.85,
           ease: "power2.out",
+          force3D: true,
           clearProps: "transform",
         },
         baseOffset + 0.04
       );
     }
 
-    // Stage 2 — Outer architectural frame border drawing, corner ticks & light sheen sweep
+    // Stage 2 — Outer architectural frame border & corner ticks
     if (targets.outerFrame) {
       tl.fromTo(
         targets.outerFrame,
-        { clipPath: frameFromClip, autoAlpha: 0 },
+        { autoAlpha: 0, scale: 0.985 },
         {
-          clipPath: frameToClip,
           autoAlpha: 1,
-          duration: 0.85,
-          ease: "power2.inOut",
+          scale: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          force3D: true,
+          clearProps: "transform",
         },
-        baseOffset + 0.16
+        baseOffset + 0.08
       );
     }
 
     if (targets.corners.length > 0) {
       tl.fromTo(
         targets.corners,
-        { autoAlpha: 0, scale: 0.55 },
+        { autoAlpha: 0, scale: 0.75 },
         {
           autoAlpha: 1,
           scale: 1,
-          duration: 0.55,
-          stagger: 0.07,
+          duration: 0.42,
+          stagger: 0.05,
           ease: "power2.out",
+          force3D: true,
+          clearProps: "transform",
         },
-        baseOffset + 0.34
+        baseOffset + 0.16
       );
     }
 
     if (targets.lightSweep) {
-      tl.fromTo(
-        targets.lightSweep,
-        {
-          xPercent: targets.direction === "ltr" ? -125 : 125,
-          autoAlpha: 0,
-        },
-        {
-          keyframes: [
-            { autoAlpha: 0.45, duration: 0.45 },
-            { autoAlpha: 0, duration: 0.6 },
-          ],
-          xPercent: targets.direction === "ltr" ? 135 : -135,
-          duration: 1.05,
-          ease: "power2.inOut",
-        },
-        baseOffset + 0.25
-      );
+      gsap.set(targets.lightSweep, { autoAlpha: 0 });
     }
 
-    // Stage 3 — Founder Name upward masked typography reveal
+    // Stage 3 — Founder Name smooth GPU upward reveal
     if (targets.nameEl) {
       tl.fromTo(
         targets.nameEl,
-        { autoAlpha: 0, yPercent: 108 },
+        { autoAlpha: 0, y: 20 },
         {
           autoAlpha: 1,
-          yPercent: 0,
-          duration: 0.78,
+          y: 0,
+          duration: 0.58,
           ease: "power3.out",
+          force3D: true,
+          clearProps: "transform,willChange",
         },
-        baseOffset + 0.56
+        baseOffset + 0.22
       );
     }
 
@@ -866,14 +864,16 @@ export function initLeadershipFounderTimeline(
     if (targets.roleEl) {
       tl.fromTo(
         targets.roleEl,
-        { autoAlpha: 0, y: 14 },
+        { autoAlpha: 0, y: 12 },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.58,
+          duration: 0.48,
           ease: "power3.out",
+          force3D: true,
+          clearProps: "transform",
         },
-        baseOffset + 0.72
+        baseOffset + 0.3
       );
     }
 
@@ -884,42 +884,47 @@ export function initLeadershipFounderTimeline(
         {
           autoAlpha: 1,
           scaleX: 1,
-          duration: 0.56,
+          duration: 0.48,
           transformOrigin: targets.direction === "ltr" ? "left center" : "right center",
-          ease: "power3.inOut",
+          ease: "power3.out",
+          force3D: true,
         },
-        baseOffset + 0.78
+        baseOffset + 0.34
       );
     }
 
     if (targets.experienceEl) {
       tl.fromTo(
         targets.experienceEl,
-        { autoAlpha: 0, y: 10 },
+        { autoAlpha: 0, y: 8 },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.52,
+          duration: 0.44,
           ease: "power2.out",
+          force3D: true,
+          clearProps: "transform",
         },
-        baseOffset + 0.86
+        baseOffset + 0.38
       );
     }
 
-    // Stage 5 — Centered enabled social icons stagger + subtle bottom divider
+    // Stage 5 — Social icons & bottom divider
     if (targets.socialIcons.length > 0) {
       tl.fromTo(
         targets.socialIcons,
-        { autoAlpha: 0, y: 12, scale: 0.88 },
+        { autoAlpha: 0, y: 10, scale: 0.92 },
         {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          duration: 0.48,
-          stagger: 0.085,
-          ease: "back.out(1.4)",
+          duration: 0.4,
+          stagger: 0.055,
+          ease: "power3.out",
+          force3D: true,
+          clearProps: "transform",
         },
-        baseOffset + 0.96
+        baseOffset + 0.44
       );
     }
 
@@ -930,11 +935,12 @@ export function initLeadershipFounderTimeline(
         {
           autoAlpha: 1,
           scaleX: 1,
-          duration: 0.65,
+          duration: 0.5,
           transformOrigin: "center center",
-          ease: "power3.inOut",
+          ease: "power3.out",
+          force3D: true,
         },
-        baseOffset + 0.92
+        baseOffset + 0.42
       );
     }
   }, targets.card);

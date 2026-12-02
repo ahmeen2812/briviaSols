@@ -55,13 +55,6 @@ export const NAV_ITEMS: readonly NavItemConfig[] = [
     index: "05",
     label: "About",
     href: "/about",
-    hasDividerAfter: true, // Divider between About and Contact
-  },
-  {
-    id: "contact",
-    index: "06",
-    label: "Contact",
-    href: "/contact",
     hasDividerAfter: false,
   },
 ] as const;

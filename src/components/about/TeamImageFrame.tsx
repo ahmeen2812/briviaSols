@@ -54,6 +54,7 @@ export const TeamImageFrame: React.FC<TeamImageFrameProps> = ({
           src={src}
           alt={alt}
           fill
+          unoptimized
           priority={priority}
           sizes={sizes}
           onError={() => setHasLoadError(true)}

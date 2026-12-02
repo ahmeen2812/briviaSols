@@ -1,15 +1,8 @@
 /**
  * BRIVYA SOLUTIONS — CANONICAL TEAM & ABOUT PAGE CONFIGURATION
  *
- * Single source of truth for all six team members, derived leadership/employee
- * collections, biographies, focal points, and 9-platform social configurations.
- *
- * WORKFLOW:
- * - Add or edit members inside `teamMembers`.
- * - `leadershipMembers` and `employeeMembers` automatically update everywhere.
- * - Toggle `enabled: true | false` and update `url` under each member's `socials`.
- * - Adjust expanded modal framing per portrait with `imagePosition` (e.g., "50% 22%").
- * - Replace `isPlaceholder: true` demo employee copy with actual profiles when onboarding.
+ * Single source of truth for team members, leadership/specialist collections,
+ * biographies, focal points, and verified social profiles.
  */
 
 export type TeamCategory = "leadership" | "employee";
@@ -19,6 +12,8 @@ export type SocialPlatformKey =
   | "github"
   | "x"
   | "instagram"
+  | "tiktok"
+  | "facebook"
   | "fiverr"
   | "upwork"
   | "portfolio"
@@ -37,6 +32,7 @@ export interface TeamMember {
   readonly name: string;
   readonly role: string;
   readonly category: TeamCategory;
+  readonly gender?: "male" | "female";
   readonly isPlaceholder: boolean;
   readonly image: string;
   readonly imageAlt: string;
@@ -45,6 +41,8 @@ export interface TeamMember {
   readonly shortBio: string;
   readonly bio: readonly string[];
   readonly highlightTerms: readonly string[];
+  /** Optional subset of platforms displayed on cards/hover before opening the modal. */
+  readonly cardSocialPlatforms?: readonly SocialPlatformKey[];
   readonly socials: TeamSocialLinks;
   readonly displayOrder: number;
 }
@@ -93,16 +91,16 @@ export interface AboutPageContentConfig {
 
 export const ABOUT_CONTENT: AboutPageContentConfig = {
   seo: {
-    title: "About | Brivya Solutions",
+    title: "About Brivya Solutions — Leadership & Team | Ahmed Touqeer Raan (CEO)",
     description:
-      "Brivya Solutions brings together different perspectives, skills, and ideas to create meaningful digital experiences and technology-driven solutions.",
+      "Meet Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, Co-Founder & COO Aqsa Imran, and our digital growth team.",
   },
   hero: {
     headlineLine1: "Great work is never",
     headlineAccentPrefix: "built",
     headlineAccentWord: "alone.",
     description:
-      "Brivya Solutions brings together different perspectives, skills and ideas to create meaningful digital experiences and technology-driven solutions. We believe exceptional work comes from collaboration, thoughtful execution and a shared ambition to build something valuable.",
+      "Brivya Solutions brings together engineering discipline, performance marketing, and intelligent automation under clear leadership—building reliable digital products and scalable growth systems for businesses worldwide.",
     watermarkLines: [
       "Different perspectives, shared craft",
       "Engineering, media & automation",
@@ -113,15 +111,15 @@ export const ABOUT_CONTENT: AboutPageContentConfig = {
     leadershipEyebrow: "LEADERSHIP",
     leadershipHeading: "The founders shaping our direction.",
     employeeEyebrow: "TEAM MEMBERS",
-    employeeHeading: "Specialists across disciplines.",
+    employeeHeading: "Specialists driving client growth.",
   },
   collective: {
     eyebrow: "THE COLLECTIVE",
     headline: "Different minds. Shared ambition. Meaningful work.",
     description:
       "Every product we ship, campaign we scale, and workflow we automate reflects the discipline of people who care deeply about getting the details right.",
-    image: "/images/team/team-group.jpg",
-    imageAlt: "The Brivya Solutions collective team",
+    image: "/images/team/team.jpg",
+    imageAlt: "The Brivya Solutions team",
     watermarkWords: ["Collective", "Craft", "Ambition"],
   },
   cta: {
@@ -133,344 +131,309 @@ export const ABOUT_CONTENT: AboutPageContentConfig = {
   },
 } as const;
 
+const EMPTY_EXTRA_SOCIALS = {
+  fiverr: { enabled: false, url: "" },
+  upwork: { enabled: false, url: "" },
+  portfolio: { enabled: false, url: "" },
+  behance: { enabled: false, url: "" },
+  dribbble: { enabled: false, url: "" },
+} as const;
+
 /**
- * MASTER TEAM MEMBERS ARRAY (6 Records)
- * All UI cards, hover social overlays, expanded modals, and counts derive from this array.
+ * MASTER TEAM MEMBERS ARRAY (3 Active Team Records)
+ * All UI cards, social overlays, expanded modals, and SEO structured data derive from here.
  */
 export const teamMembers: readonly TeamMember[] = [
   // ===========================================================================
-  // 01 — AHMED TOQEER R (Leadership)
+  // 01 — AHMED TOUQEER RAAN (Founder & CEO)
   // ===========================================================================
   {
     id: "ahmed-toqeer-r",
-    name: "Ahmed Toqeer R",
+    name: "Ahmed Touqeer Raan",
     role: "Founder & Chief Executive Officer (CEO)",
     category: "leadership",
+    gender: "male",
     isPlaceholder: false,
 
-    image: "/images/team/ahmed-toqeer-r.jpg",
-    imageAlt: "Ahmed Toqeer R, Founder & Chief Executive Officer (CEO) at Brivya Solutions",
-    imagePosition: "50% 25%",
+    image: "/images/team/Ahmed Touqeer Raan.png",
+    imageAlt:
+      "Ahmed Touqeer Raan, Founder & Chief Executive Officer (CEO) at Brivya Solutions",
+    imagePosition: "50% 20%",
 
-    experience: "Nearly 5 years in software development",
+    experience: "Nearly 5 years in software engineering & digital products",
     shortBio:
-      "Full-stack MERN engineer leading technical direction, AI automation systems, and digital product development.",
+      "Founder & CEO of Brivya Solutions — full-stack, frontend & MERN architect building SaaS platforms, AI agents, AI automation workflows, and Google & Microsoft add-on systems.",
 
     bio: [
-      "Ahmed Toqeer R is the Founder and CEO of Brivya Solutions, with nearly five years of hands-on experience in software development and digital product engineering.",
-      "He specialises in full-stack development and the MERN stack, with additional expertise in AI agents, intelligent automation, Google Workspace add-ons and Microsoft Word add-ins. He enjoys turning complex technical requirements into practical, reliable digital solutions.",
-      "At Brivya Solutions, Ahmed leads technical direction and product development, focusing on thoughtful engineering, quality execution and building technology that creates lasting value.",
+      "Ahmed Touqeer Raan is the Founder and Chief Executive Officer (CEO) of Brivya Solutions, bringing nearly five years of hands-on experience in software development, SaaS architecture, and digital product engineering.",
+      "He specialises in full-stack development, modern frontend engineering, and the MERN stack alongside Next.js, autonomous AI agents, AI business automation, Google Workspace add-ons, and Microsoft Office add-ins—turning complex operational challenges into dependable commercial software.",
+      "As CEO of Brivya Solutions, Ahmed directs technical architecture, proprietary digital products, and client engineering delivery worldwide, pairing clean software craftsmanship with measurable business impact.",
     ],
 
     highlightTerms: [
-      "full-stack development",
-      "MERN stack",
-      "AI agents",
-      "intelligent automation",
-      "Google Workspace add-ons",
-      "Microsoft Word add-ins",
-      "technical direction",
+      "Founder & Chief Executive Officer (CEO)",
+      "Full-Stack Development",
+      "Frontend Engineering",
+      "MERN Stack",
+      "AI Agents",
+      "AI Automation",
+      "Google & Office Add-ons",
+      "Brivya Solutions",
     ],
 
+    // Card displays X, GitHub, and LinkedIn; expanded profile shows all 6 profiles
+    cardSocialPlatforms: ["x", "github", "linkedin"],
     socials: {
-      // TODO: Replace temporary test URLs with Ahmed Toqeer R's actual social profiles
       linkedin: {
         enabled: true,
-        url: "https://www.linkedin.com/in/brivya-ahmed-toqeer-placeholder/",
+        url: "https://www.linkedin.com/in/ahmed-touqeer-raan-4105503a7/",
       },
       github: {
         enabled: true,
-        url: "https://github.com/brivya-ahmed-toqeer-placeholder",
+        url: "https://github.com/ahmeen2812",
       },
       x: {
         enabled: true,
-        url: "https://x.com/brivya_ahmed_placeholder",
+        url: "https://x.com/ahmedtouqeerr",
       },
-      instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
+      instagram: {
+        enabled: true,
+        url: "https://www.instagram.com/ahmedtouqeerraan?lqvp=dGp6NGY1M2lwYTNm",
+      },
+      tiktok: {
+        enabled: true,
+        url: "https://www.tiktok.com/@ahmedtouqeerraan",
+      },
+      facebook: {
+        enabled: true,
+        url: "https://www.facebook.com/ahmedtouqeerraan",
+      },
+      ...EMPTY_EXTRA_SOCIALS,
     },
     displayOrder: 1,
   },
 
   // ===========================================================================
-  // 02 — AQSA IMRAN (Leadership)
+  // 02 — AQSA IMRAN (Co-Founder & COO)
   // ===========================================================================
   {
     id: "aqsa-imran",
     name: "Aqsa Imran",
     role: "Co-Founder & Chief Operating Officer (COO)",
     category: "leadership",
+    gender: "female",
     isPlaceholder: false,
 
     image: "/images/team/aqsa-imran.jpg",
     imageAlt: "Aqsa Imran, Co-Founder & Chief Operating Officer (COO) at Brivya Solutions",
     imagePosition: "50% 20%",
 
-    experience: "3+ years in digital advertising",
+    experience: "3+ years in Google Ads, Meta Ads & studio operations",
     shortBio:
-      "Paid media specialist directing Google Ads, Meta Ads strategy, campaign management, and studio operations.",
+      "Co-Founder & Chief Operating Officer (COO) directing high-ROI Google Ads, Meta Ads customer acquisition strategies, client growth scaling, and day-to-day studio operations.",
 
     bio: [
-      "Aqsa Imran is the Co-Founder and Chief Operating Officer of Brivya Solutions, bringing more than three years of experience in digital advertising and campaign management.",
-      "She specialises in Google Ads and Meta Ads, working across campaign strategy, audience targeting, account management, budget planning, and ongoing optimisation.",
-      "At Brivya Solutions, she leads operational coordination and helps shape advertising strategy so client campaigns stay structured, focused, and aligned with clear business goals.",
+      "Aqsa Imran is the Co-Founder and Chief Operating Officer (COO) of Brivya Solutions, bringing more than three years of specialized experience in performance marketing, digital advertising, and agency operations.",
+      "She architects full-funnel Google Ads and Meta Ads growth systems—overseeing audience segmentation, conversion tracking diagnostics, creative testing, budget allocation, and continuous ROAS optimization across international client accounts.",
+      "At Brivya Solutions, Aqsa ensures seamless execution between engineering and paid media teams so every digital product and marketing engagement launches cleanly and scales predictably.",
+    ],
+
+    highlightTerms: [
+      "Co-Founder & COO",
+      "Google Ads",
+      "Meta Ads",
+      "Campaign Strategy",
+      "ROAS Optimization",
+      "Studio Operations",
+    ],
+
+    cardSocialPlatforms: ["linkedin", "instagram", "facebook"],
+    socials: {
+      linkedin: {
+        enabled: true,
+        url: "https://www.linkedin.com/in/aqsa-imran-01362642b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      },
+      github: { enabled: false, url: "" },
+      x: { enabled: false, url: "" },
+      instagram: {
+        enabled: true,
+        url: "https://www.instagram.com/aqsaimran432?utm_source=qr&bqrl=YjF3YWpxbTFrOHM2",
+      },
+      tiktok: { enabled: false, url: "" },
+      facebook: {
+        enabled: true,
+        url: "https://www.facebook.com/share/1AWhXL7sxm/",
+      },
+      ...EMPTY_EXTRA_SOCIALS,
+    },
+    displayOrder: 2,
+  },
+
+  // ===========================================================================
+  // 03 — SAMAVIA ARSHAD (Google Ads & Meta Ads Specialist)
+  // ===========================================================================
+  {
+    id: "samavia-arshad",
+    name: "Samavia Arshad",
+    role: "Google Ads & Meta Ads Specialist",
+    category: "employee",
+    gender: "female",
+    isPlaceholder: false,
+
+    image: "/images/team/samavia.jpeg",
+    imageAlt: "Samavia Arshad, Google Ads & Meta Ads Specialist at Brivya Solutions",
+    imagePosition: "50% 18%",
+
+    experience: "3–4 years in Google Ads & Meta Ads",
+    shortBio:
+      "Google Ads and Meta Ads specialist with 3–4 years of live campaign management experience, driving measurable ROI, search intent capture, and transparent live client overviews.",
+
+    bio: [
+      "Samavia Arshad is a Google Ads and Meta Ads Specialist at Brivya Solutions with 3 to 4 years of hands-on performance marketing experience managing live multi-region ad accounts.",
+      "She runs personal live campaign overviews and account walkthroughs—helping clients see real-time Search, Display, YouTube, Facebook, and Instagram ad performance, conversion tracking health, and cost-per-acquisition improvements firsthand.",
+      "Across ecommerce, local service businesses, and B2B lead funnels, Samavia combines structured keyword matrices, disciplined negative-keyword hygiene, and Meta creative split testing to scale profitable return on ad spend.",
     ],
 
     highlightTerms: [
       "Google Ads",
       "Meta Ads",
-      "digital advertising",
-      "campaign strategy",
-      "audience targeting",
-      "ongoing optimisation",
-      "advertising strategy",
-      "operational coordination",
+      "Live Campaign Overviews",
+      "ROAS Scaling",
+      "Conversion Diagnostics",
     ],
 
+    cardSocialPlatforms: ["instagram", "facebook", "tiktok"],
     socials: {
-      // TODO: Replace temporary test URLs with Aqsa Imran's actual social profiles
-      linkedin: {
+      linkedin: { enabled: false, url: "" },
+      github: { enabled: false, url: "" },
+      x: { enabled: false, url: "" },
+      instagram: {
         enabled: true,
-        url: "https://www.linkedin.com/in/brivya-aqsa-imran-placeholder/",
+        url: "https://www.instagram.com/samaviagoogleadsexpert?gwpx=dmM2M2VwbzRkbWow",
       },
-      github: {
+      tiktok: {
         enabled: true,
-        url: "https://github.com/brivya-aqsa-imran-placeholder",
+        url: "https://www.tiktok.com/@samaviagoogleadsexpert?_r=1&_t=ZN-9BqBT4uEijm",
       },
-      x: {
+      facebook: {
         enabled: true,
-        url: "https://x.com/brivya_aqsa_placeholder",
+        url: "https://www.facebook.com/share/1Cx64iQDRT/",
       },
-      instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
-    },
-    displayOrder: 2,
-  },
-
-  // ===========================================================================
-  // 03 — TEAM MEMBER 01 (Temporary Demonstration Employee Record)
-  // ===========================================================================
-  {
-    id: "team-member-01",
-    name: "Team Member 01",
-    role: "Frontend Developer",
-    category: "employee",
-    isPlaceholder: true,
-
-    image: "/images/team/team-member-01.jpg",
-    imageAlt: "Team Member 01, Frontend Developer (Demonstration Profile)",
-    imagePosition: "50% 25%",
-
-    experience: "Demonstration profile — role details editable in team.ts",
-    shortBio:
-      "Demonstration Frontend Developer profile showcasing responsive web interfaces and component architecture.",
-
-    bio: [
-      "This demonstration profile illustrates how an engineering specialist entry appears within the dynamic Brivya team directory.",
-      "In a completed profile, this section highlights responsibilities across modern React interfaces, accessible design systems, responsive layouts, and motion choreography.",
-      "Replace this demonstration copy, role, experience, photograph, and social URLs in src/config/team.ts when adding an actual team member.",
-    ],
-
-    highlightTerms: [
-      "modern React interfaces",
-      "accessible design systems",
-      "responsive layouts",
-      "motion choreography",
-    ],
-
-    socials: {
-      // TODO: Replace temporary placeholder URLs with actual profile links
-      linkedin: {
-        enabled: true,
-        url: "https://www.linkedin.com/in/brivya-member-01-placeholder/",
-      },
-      github: {
-        enabled: true,
-        url: "https://github.com/brivya-member-01-placeholder",
-      },
-      x: {
-        enabled: true,
-        url: "https://x.com/brivya_member01_placeholder",
-      },
-      instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
+      ...EMPTY_EXTRA_SOCIALS,
     },
     displayOrder: 1,
   },
 
   // ===========================================================================
-  // 04 — TEAM MEMBER 02 (Temporary Demonstration Employee Record)
+  // 04 — RAHEELA AHSAN (Client Acquisition & Social Media Manager)
   // ===========================================================================
   {
-    id: "team-member-02",
-    name: "Team Member 02",
-    role: "UI/UX Designer",
+    id: "raheela-ahsan",
+    name: "Raheela Ahsan",
+    role: "Client Acquisition & Social Media Manager",
     category: "employee",
-    isPlaceholder: true,
+    gender: "female",
+    isPlaceholder: false,
 
-    image: "/images/team/team-member-02.jpg",
-    imageAlt: "Team Member 02, UI/UX Designer (Demonstration Profile)",
-    imagePosition: "50% 20%",
+    image: "/images/team/raheela-ahsan.jpg",
+    imageAlt:
+      "Raheela Ahsan, Client Acquisition & Social Media Manager at Brivya Solutions",
+    imagePosition: "50% 25%",
 
-    experience: "Demonstration profile — role details editable in team.ts",
+    experience: "Lead generation, B2B outreach & social media growth",
     shortBio:
-      "Demonstration UI/UX Designer profile showcasing visual systems, prototyping, and editorial user journeys.",
+      "Client Acquisition & Social Media Manager connecting global businesses with Brivya Solutions and managing brand social presence.",
 
     bio: [
-      "This demonstration profile shows how a product and interface designer appears inside the Brivya team directory.",
-      "Sample focus areas include user flow architecture, typography hierarchy, interactive prototyping, and close visual collaboration with frontend engineers.",
-      "Update this placeholder profile, portrait image, and social links directly inside src/config/team.ts when onboarding your actual designer.",
+      "Raheela Ahsan serves as Client Acquisition & Social Media Manager at Brivya Solutions, bridging strategic outbound lead generation with consistent digital brand storytelling.",
+      "She oversees prospect research, qualified lead discovery, and client outreach pipelines—connecting growing companies in need of custom software, AI automation, and paid media with our engineering and marketing teams.",
+      "Alongside new-business acquisition, Raheela manages Brivya Solutions' social media channels, ensuring portfolio launches, technical insights, and client wins are communicated cleanly across platforms.",
     ],
 
     highlightTerms: [
-      "user flow architecture",
-      "typography hierarchy",
-      "interactive prototyping",
+      "Client Acquisition & Social Media Manager",
+      "Brivya Solutions",
+      "lead generation",
+      "client outreach pipelines",
+      "social media channels",
     ],
 
+    cardSocialPlatforms: ["linkedin", "instagram", "facebook"],
     socials: {
-      // TODO: Replace temporary placeholder URLs with actual profile links
       linkedin: {
         enabled: true,
-        url: "https://www.linkedin.com/in/brivya-member-02-placeholder/",
+        url: "https://www.linkedin.com/in/raheela-ahsan-5091aa453",
       },
-      github: {
+      github: { enabled: false, url: "" },
+      x: { enabled: false, url: "" },
+      instagram: {
         enabled: true,
-        url: "https://github.com/brivya-member-02-placeholder",
+        url: "https://www.instagram.com/raheela0186?avpt=MXg4bTZsZjlmMDNoNA==",
       },
-      x: {
+      tiktok: { enabled: false, url: "" },
+      facebook: {
         enabled: true,
-        url: "https://x.com/brivya_member02_placeholder",
+        url: "https://www.facebook.com/profile.php?id=61597111198167&mibextid=ZbWKwL",
       },
-      instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
+      ...EMPTY_EXTRA_SOCIALS,
     },
     displayOrder: 2,
   },
 
   // ===========================================================================
-  // 05 — TEAM MEMBER 03 (Temporary Demonstration Employee Record)
+  // 05 — MUDASSAR HUSSAIN (Frontend Developer & Client Growth Specialist)
   // ===========================================================================
   {
-    id: "team-member-03",
-    name: "Team Member 03",
-    role: "Digital Marketing Specialist",
+    id: "mudassar-hussain",
+    name: "Mudassar Hussain",
+    role: "Frontend Developer & Client Growth Specialist",
     category: "employee",
-    isPlaceholder: true,
+    gender: "male",
+    isPlaceholder: false,
 
-    image: "/images/team/team-member-03.jpg",
-    imageAlt: "Team Member 03, Digital Marketing Specialist (Demonstration Profile)",
+    image: "/images/team/mudassar-hussain.jpeg",
+    imageAlt:
+      "Mudassar Hussain, Frontend Developer & Client Growth Specialist at Brivya Solutions",
     imagePosition: "50% 20%",
 
-    experience: "Demonstration profile — role details editable in team.ts",
+    experience: "Frontend engineering & B2B client acquisition",
     shortBio:
-      "Demonstration Digital Marketing Specialist profile covering campaign execution, analytics, and audience growth.",
+      "Frontend Developer crafting responsive React & Next.js interfaces while driving outbound growth discovery and new client partnerships for Brivya Solutions.",
 
     bio: [
-      "This demonstration profile illustrates how a performance marketing team member is presented in the expanded profile view.",
-      "Typical areas highlighted in this slot cover paid search setup, social creative testing, audience segmentation, and structured reporting.",
-      "Replace this demonstration copy, portrait photo, and placeholder links inside src/config/team.ts once real team details are ready.",
+      "Mudassar Hussain serves as Frontend Developer & Client Growth Specialist at Brivya Solutions, combining modern interface engineering with proactive business development.",
+      "On the technical side, he builds clean, responsive frontend experiences in React, Next.js, and Tailwind CSS—turning design systems into fast, accessible production interfaces.",
+      "On the growth side, Mudassar actively scouts high-potential client opportunities, manages outbound discovery, and connects founders and businesses with Brivya Solutions' engineering and marketing capabilities.",
     ],
 
     highlightTerms: [
-      "paid search setup",
-      "social creative testing",
-      "audience segmentation",
-      "structured reporting",
+      "Frontend Development",
+      "React & Next.js",
+      "Client Acquisition",
+      "Growth Discovery",
     ],
 
+    // Temporary dummy socials until real URLs are supplied
+    cardSocialPlatforms: ["linkedin", "github", "x"],
     socials: {
-      // TODO: Replace temporary placeholder URLs with actual profile links
       linkedin: {
         enabled: true,
-        url: "https://www.linkedin.com/in/brivya-member-03-placeholder/",
+        url: "https://www.linkedin.com/in/mudassar-hussain-brivya-placeholder",
       },
       github: {
         enabled: true,
-        url: "https://github.com/brivya-member-03-placeholder",
+        url: "https://github.com/mudassar-hussain-brivya-placeholder",
       },
       x: {
         enabled: true,
-        url: "https://x.com/brivya_member03_placeholder",
+        url: "https://x.com/mudassar_brivya_placeholder",
       },
       instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
+      tiktok: { enabled: false, url: "" },
+      facebook: { enabled: false, url: "" },
+      ...EMPTY_EXTRA_SOCIALS,
     },
     displayOrder: 3,
-  },
-
-  // ===========================================================================
-  // 06 — TEAM MEMBER 04 (Temporary Demonstration Employee Record)
-  // ===========================================================================
-  {
-    id: "team-member-04",
-    name: "Team Member 04",
-    role: "AI & Automation Specialist",
-    category: "employee",
-    isPlaceholder: true,
-
-    image: "/images/team/team-member-04.jpg",
-    imageAlt: "Team Member 04, AI & Automation Specialist (Demonstration Profile)",
-    imagePosition: "50% 25%",
-
-    experience: "Demonstration profile — role details editable in team.ts",
-    shortBio:
-      "Demonstration AI & Automation Specialist profile showcasing workflow integration and intelligent tooling.",
-
-    bio: [
-      "This demonstration profile represents an automation and AI specialist within the Brivya Solutions team grid.",
-      "Sample focus areas include API integration pipelines, automated CRM workflows, LLM-assisted business utilities, and reliable operational tooling.",
-      "Replace this demonstration record, role, experience, image, and URLs in src/config/team.ts when adding the actual team member.",
-    ],
-
-    highlightTerms: [
-      "API integration pipelines",
-      "automated CRM workflows",
-      "LLM-assisted business utilities",
-    ],
-
-    socials: {
-      // TODO: Replace temporary placeholder URLs with actual profile links
-      linkedin: {
-        enabled: true,
-        url: "https://www.linkedin.com/in/brivya-member-04-placeholder/",
-      },
-      github: {
-        enabled: true,
-        url: "https://github.com/brivya-member-04-placeholder",
-      },
-      x: {
-        enabled: true,
-        url: "https://x.com/brivya_member04_placeholder",
-      },
-      instagram: { enabled: false, url: "" },
-      fiverr: { enabled: false, url: "" },
-      upwork: { enabled: false, url: "" },
-      portfolio: { enabled: false, url: "" },
-      behance: { enabled: false, url: "" },
-      dribbble: { enabled: false, url: "" },
-    },
-    displayOrder: 4,
   },
 ];
 
@@ -513,6 +476,8 @@ export const SOCIAL_PLATFORM_ORDER: readonly SocialPlatformKey[] = [
   "github",
   "x",
   "instagram",
+  "tiktok",
+  "facebook",
   "fiverr",
   "upwork",
   "portfolio",
@@ -526,18 +491,22 @@ export interface ActiveSocialLink {
 }
 
 /**
- * Strict Social Link Resolution:
- * - `enabled: true` AND valid http(s) URL -> visible & clickable link.
- * - `enabled: false` OR empty/invalid URL -> hidden completely (zero greyed-out/broken icons).
+ * Resolves verified active social links, optionally restricted to a specific platform order.
  */
-export function getActiveSocialLinks(socials: TeamSocialLinks): ActiveSocialLink[] {
-  return SOCIAL_PLATFORM_ORDER.filter((platform) => {
-    const entry = socials[platform];
-    return Boolean(entry?.enabled && isValidSocialUrl(entry.url));
-  }).map((platform) => ({
-    platform,
-    url: socials[platform].url.trim(),
-  }));
+export function getActiveSocialLinks(
+  socials: TeamSocialLinks,
+  allowedPlatforms?: readonly SocialPlatformKey[]
+): ActiveSocialLink[] {
+  const order = allowedPlatforms ?? SOCIAL_PLATFORM_ORDER;
+  return order
+    .filter((platform) => {
+      const entry = socials[platform];
+      return Boolean(entry?.enabled && isValidSocialUrl(entry.url));
+    })
+    .map((platform) => ({
+      platform,
+      url: socials[platform].url.trim(),
+    }));
 }
 
 export function getMemberInitials(name: string): string {

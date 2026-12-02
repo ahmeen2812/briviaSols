@@ -22,6 +22,8 @@ export interface LeadershipFounderCardProps {
     originRect: ModalFlipOriginRect | null
   ) => void;
   readonly priority?: boolean;
+  readonly portraitBoxClassName?: string;
+  readonly fitMode?: "contain" | "cover";
 }
 
 export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
@@ -30,6 +32,8 @@ export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
   isImageAvailable,
   onSelect,
   priority = false,
+  portraitBoxClassName = "aspect-[4/5]",
+  fitMode = "contain",
 }) => {
   const cardRef = useRef<HTMLElement | null>(null);
   const maskWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -45,7 +49,7 @@ export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
   const bottomDividerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const activeSocials = getActiveSocialLinks(member.socials);
+  const activeSocials = getActiveSocialLinks(member.socials, member.cardSocialPlatforms);
   const hasSocials = activeSocials.length > 0;
   const direction: "ltr" | "rtl" = index % 2 === 0 ? "ltr" : "rtl";
 
@@ -135,10 +139,10 @@ export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
           className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 rounded-br-[8px] border-b-[1.5px] border-r-[1.5px] border-[#0A5FD7]/45"
         />
 
-        {/* Stage 1: Directional clip-path mask wrapper holding 4:5 uncropped portrait */}
+        {/* Stage 1: Portrait mask wrapper */}
         <div
           ref={maskWrapperRef}
-          className="relative w-full aspect-[4/5] overflow-hidden rounded-[6px] bg-[#F4F6FA] will-change-[clip-path,filter,opacity]"
+          className={`relative w-full ${portraitBoxClassName} overflow-hidden rounded-[6px] bg-[#F4F6FA] will-change-[clip-path,filter,opacity]`}
         >
           <button
             ref={triggerRef}
@@ -152,7 +156,8 @@ export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
                 src={member.image}
                 alt={member.imageAlt}
                 variant="portrait"
-                fitMode="contain"
+                fitMode={fitMode}
+                objectPosition={member.imagePosition || "50% 20%"}
                 memberName={member.name}
                 isAvailable={isImageAvailable}
                 priority={priority}
@@ -246,6 +251,7 @@ export const LeadershipFounderCard: React.FC<LeadershipFounderCardProps> = ({
             <SocialLinksRow
               memberName={member.name}
               socials={member.socials}
+              allowedPlatforms={member.cardSocialPlatforms}
               variant="modal"
               centered
               registerIconRef={(idx, el) => {

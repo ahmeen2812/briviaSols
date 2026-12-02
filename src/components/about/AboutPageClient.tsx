@@ -10,7 +10,6 @@ import {
 } from "@/config/team";
 import { AboutHero } from "./AboutHero";
 import { LeadershipSection } from "./LeadershipSection";
-import { EmployeeSection } from "./EmployeeSection";
 import { CollectiveSection } from "./CollectiveSection";
 import { TeamMemberModal } from "./TeamMemberModal";
 import { ModalFlipOriginRect } from "./animations/aboutAnimations";
@@ -79,21 +78,15 @@ export const AboutPageClient: React.FC<AboutPageClientProps> = ({ availableImage
       {/* 1. About Hero */}
       <AboutHero />
 
-      {/* 2. Leadership Team Section */}
+      {/* 2. Unified Leadership & Core Team Flow (CEO Solo -> Co-Founder + Team Specialists) */}
       <LeadershipSection
         members={leadershipMembers}
+        teamMembersList={employeeMembers}
         availableImages={availableImages}
         onSelectMember={handleSelectMember}
       />
 
-      {/* 3. Employee Team Section */}
-      <EmployeeSection
-        members={employeeMembers}
-        availableImages={availableImages}
-        onSelectMember={handleSelectMember}
-      />
-
-      {/* 4 & 5. Collective Team Photograph + Editorial Closing Content */}
+      {/* 3. Collective Brand Showcase + Editorial Closing Content */}
       <CollectiveSection
         isImageAvailable={Boolean(availableImages[ABOUT_CONTENT.collective.image])}
       />

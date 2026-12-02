@@ -1,17 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-
-declare global {
-  interface Window {
-    Calendly?: {
-      initInlineWidget: (options: {
-        url: string;
-        parentElement: HTMLElement;
-      }) => void;
-    };
-  }
-}
+import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import Cal, { getCalApi } from "@calcom/embed-react";
 
 export interface CalendlyModalProps {
   readonly isOpen: boolean;
@@ -22,15 +13,25 @@ export interface CalendlyModalProps {
   readonly backgroundColor?: string;
 }
 
+/**
+ * Extracts the Cal.com path ("username/event-slug") from a full Cal.com URL
+ * or returns the relative slug directly if already formatted.
+ */
+function extractCalLink(urlOrSlug: string): string {
+  try {
+    const parsed = new URL(urlOrSlug);
+    return parsed.pathname.replace(/^\/+|\/+$/g, "") || "brivia/brivia-solutions";
+  } catch {
+    return urlOrSlug.replace(/^\/+|\/+$/g, "") || "brivia/brivia-solutions";
+  }
+}
+
 export const CalendlyModal: React.FC<CalendlyModalProps> = ({
   isOpen,
   onClose,
   calendlyUrl,
   primaryColor = "0a5fd7",
-  textColor = "06162c",
-  backgroundColor = "ffffff",
 }) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const [hasIframeLoaded, setHasIframeLoaded] = useState<boolean>(false);
   const [prevIsOpen, setPrevIsOpen] = useState<boolean>(isOpen);
 
@@ -41,26 +42,13 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
     }
   }
 
-  // Construct parameterized Calendly URL matching Brivya design system
-  const constructCalendlyUrl = (): string => {
-    try {
-      const cleanUrl = new URL(calendlyUrl);
-      cleanUrl.searchParams.set("embed_domain", typeof window !== "undefined" ? window.location.hostname : "localhost");
-      cleanUrl.searchParams.set("embed_type", "Inline");
-      cleanUrl.searchParams.set("primary_color", primaryColor);
-      cleanUrl.searchParams.set("text_color", textColor);
-      cleanUrl.searchParams.set("background_color", backgroundColor);
-      cleanUrl.searchParams.set("hide_landing_page_details", "0");
-      cleanUrl.searchParams.set("hide_gdpr_banner", "0");
-      return cleanUrl.toString();
-    } catch {
-      return calendlyUrl;
-    }
-  };
+  const calLink = useMemo(() => extractCalLink(calendlyUrl), [calendlyUrl]);
+  const brandHex = useMemo(
+    () => `#${primaryColor.replace(/^#/, "")}`,
+    [primaryColor]
+  );
 
-  const formattedUrl = constructCalendlyUrl();
-
-  // Handle escape key and lock body scroll
+  // Handle escape key and lock body scroll while modal is open
   useEffect(() => {
     if (!isOpen) return;
 
@@ -78,58 +66,56 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  // Mount Calendly widget on open
+  // Configure Cal.com embed UI & readiness listener
   useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
+    if (!isOpen) return;
 
     let isSubscribed = true;
+    const fallbackTimer = setTimeout(() => {
+      if (isSubscribed) setHasIframeLoaded(true);
+    }, 1500);
 
-    const mountCalendly = () => {
-      if (!isSubscribed || !containerRef.current) return;
+    (async () => {
+      try {
+        const cal = await getCalApi({ namespace: "brivia-booking" });
+        if (!isSubscribed) return;
 
-      if (window.Calendly) {
-        containerRef.current.innerHTML = "";
-        window.Calendly.initInlineWidget({
-          url: formattedUrl,
-          parentElement: containerRef.current,
+        cal("ui", {
+          theme: "light",
+          layout: "month_view",
+          hideEventTypeDetails: false,
+          styles: {
+            branding: {
+              brandColor: brandHex,
+            },
+          },
         });
 
-        setTimeout(() => {
-          if (isSubscribed) setHasIframeLoaded(true);
-        }, 1100);
+        cal("on", {
+          action: "__iframeReady",
+          callback: () => {
+            if (isSubscribed) setHasIframeLoaded(true);
+          },
+        });
+      } catch {
+        if (isSubscribed) setHasIframeLoaded(true);
       }
-    };
-
-    if (window.Calendly) {
-      mountCalendly();
-    } else {
-      const existingScript = document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]');
-      if (existingScript) {
-        existingScript.addEventListener("load", mountCalendly);
-      } else {
-        const script = document.createElement("script");
-        script.src = "https://assets.calendly.com/assets/external/widget.js";
-        script.async = true;
-        script.onload = mountCalendly;
-        document.body.appendChild(script);
-      }
-    }
+    })();
 
     return () => {
       isSubscribed = false;
+      clearTimeout(fallbackTimer);
     };
-  }, [isOpen, formattedUrl]);
+  }, [isOpen, brandHex]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Book a Meeting Scheduling Dialog"
-      className="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#06162C]/75 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#06162C]/75 backdrop-blur-md animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -147,7 +133,7 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
             </span>
             <span className="text-slate-300">|</span>
             <span className="font-sans text-xs sm:text-sm font-bold text-[#06162C]">
-              Brivya Solutions
+              Brivia Solutions
             </span>
           </div>
 
@@ -164,8 +150,8 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
           </button>
         </div>
 
-        {/* Modal Body: Loading State & Calendly Scheduler */}
-        <div className="relative w-full flex-1 overflow-hidden bg-white">
+        {/* Modal Body: Loading State & Cal.com Scheduler */}
+        <div className="relative w-full flex-1 overflow-y-auto bg-white">
           {!hasIframeLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/95 backdrop-blur-xs">
               <div className="relative flex h-12 w-12 items-center justify-center">
@@ -176,19 +162,24 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
                 Loading Live Calendar...
               </span>
               <span className="mt-1 font-mono text-[11px] text-[#64748B]">
-                Connecting to official schedule
+                Connecting to Brivia Solutions schedule
               </span>
             </div>
           )}
 
-          {/* Calendly Inline Mount Container */}
-          <div
-            ref={containerRef}
-            className="w-full h-full min-h-[580px] sm:min-h-[660px]"
-            style={{ minWidth: "320px", height: "100%", width: "100%" }}
+          {/* Cal.com Inline Embed */}
+          <Cal
+            namespace="brivia-booking"
+            calLink={calLink}
+            style={{ width: "100%", height: "100%", overflow: "auto" }}
+            config={{
+              layout: "month_view",
+              theme: "light",
+            }}
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

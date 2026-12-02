@@ -4,7 +4,7 @@ import React, { useRef, forwardRef } from "react";
 import { TeamMember, getActiveSocialLinks } from "@/config/team";
 import { TeamImageFrame } from "./TeamImageFrame";
 import { SocialLinksRow } from "./SocialLinksRow";
-import { animateCardSocialIcons, ModalFlipOriginRect } from "./animations/aboutAnimations";
+import { ModalFlipOriginRect } from "./animations/aboutAnimations";
 
 export interface TeamCardScrollTargets {
   photoFrame: HTMLElement | null;
@@ -23,20 +23,32 @@ export interface TeamMemberCardProps {
   ) => void;
   readonly registerScrollTargets?: (targets: TeamCardScrollTargets) => void;
   readonly priority?: boolean;
+  readonly portraitBoxClassName?: string;
+  readonly fitMode?: "contain" | "cover";
+  readonly elevatedCard?: boolean;
 }
 
 export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
   (
-    { member, variant, isImageAvailable, onSelect, registerScrollTargets, priority = false },
+    {
+      member,
+      variant,
+      isImageAvailable,
+      onSelect,
+      registerScrollTargets,
+      priority = false,
+      portraitBoxClassName = "aspect-[4/5]",
+      fitMode = "contain",
+      elevatedCard = false,
+    },
     ref
   ) => {
     const portraitBoxRef = useRef<HTMLDivElement | null>(null);
     const captionRef = useRef<HTMLDivElement | null>(null);
     const dividerRef = useRef<HTMLDivElement | null>(null);
     const triggerRef = useRef<HTMLButtonElement | null>(null);
-    const socialIconRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
-    const activeSocials = getActiveSocialLinks(member.socials);
+    const activeSocials = getActiveSocialLinks(member.socials, member.cardSocialPlatforms);
     const hasSocials = activeSocials.length > 0;
     const isLeadership = variant === "leadership";
 
@@ -58,36 +70,22 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
       onSelect(member, triggerRef.current, originRect);
     };
 
-    const handleMouseEnter = () => {
-      if (!hasSocials) return;
-      const validIcons = socialIconRefs.current.filter(
-        (el): el is HTMLAnchorElement => Boolean(el)
-      );
-      animateCardSocialIcons(validIcons, true);
-    };
-
-    const handleMouseLeave = () => {
-      if (!hasSocials) return;
-      const validIcons = socialIconRefs.current.filter(
-        (el): el is HTMLAnchorElement => Boolean(el)
-      );
-      animateCardSocialIcons(validIcons, false);
-    };
-
     return (
       <article
         ref={ref}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        className="group/card relative flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 will-change-transform"
+        className={`group/card relative flex flex-col transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 will-change-transform ${
+          elevatedCard
+            ? "h-full rounded-2xl border border-[#DCE5F2] bg-[#F9FBFE] p-4 sm:p-5 hover:border-[#0A5FD7]/45 hover:shadow-[0_16px_38px_-18px_rgba(6,22,44,0.14)]"
+            : ""
+        }`}
       >
-        {/* Taller 4:5 Portrait Frame with object-fit: contain so full photos remain uncropped */}
+        {/* Portrait Frame (stretches cleanly when inside an equal-height row) */}
         <div
           ref={(el) => {
             portraitBoxRef.current = el;
             notifyTargets();
           }}
-          className="relative w-full aspect-[4/5] overflow-hidden rounded-[6px] bg-[#F4F6FA] will-change-transform"
+          className={`relative w-full ${portraitBoxClassName} overflow-hidden rounded-[8px] bg-[#EEF2F7] will-change-transform`}
         >
           <button
             ref={triggerRef}
@@ -100,14 +98,15 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
               src={member.image}
               alt={member.imageAlt}
               variant="portrait"
-              fitMode="contain"
+              fitMode={fitMode}
+              objectPosition={member.imagePosition || "50% 20%"}
               memberName={member.name}
               isAvailable={isImageAvailable}
               priority={priority}
               sizes={
                 isLeadership
                   ? "(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 420px"
-                  : "(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 310px"
+                  : "(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 320px"
               }
               imageClassName="group-hover/card:scale-[1.035] transition-transform duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]"
             />
@@ -115,25 +114,9 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
             {/* Restrained Dark Overlay Reveal on Hover */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06162C]/65 via-[#06162C]/15 to-transparent opacity-0 transition-opacity duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:opacity-100 group-focus-within/card:opacity-100"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06162C]/35 via-transparent to-transparent opacity-0 transition-opacity duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:opacity-100 group-focus-within/card:opacity-100"
             />
           </button>
-
-          {/* Desktop Hover/Focus Staggered Social Overlay Icons */}
-          {hasSocials && (
-            <div className="hidden md:flex pointer-events-none absolute inset-x-0 bottom-3.5 z-20 justify-center px-3 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-focus-within/card:opacity-100">
-              <div className="pointer-events-auto">
-                <SocialLinksRow
-                  memberName={member.name}
-                  socials={member.socials}
-                  variant="overlay"
-                  registerIconRef={(idx, el) => {
-                    socialIconRefs.current[idx] = el;
-                  }}
-                />
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Clean Unboxed Editorial Caption */}
@@ -142,7 +125,7 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
             captionRef.current = el;
             notifyTargets();
           }}
-          className="pt-3.5 pb-1 will-change-transform"
+          className="pt-3.5 pb-1 shrink-0 will-change-transform"
         >
           <button
             type="button"
@@ -162,6 +145,8 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
               </h3>
               <p
                 className={`mt-0.5 font-sans text-[#52525B] leading-[1.45] line-clamp-2 ${
+                  elevatedCard ? "min-h-[2.9em]" : ""
+                } ${
                   isLeadership ? "text-[13px] sm:text-[13.5px]" : "text-[12px] sm:text-[12.5px]"
                 }`}
               >
@@ -187,14 +172,16 @@ export const TeamMemberCard = forwardRef<HTMLElement, TeamMemberCardProps>(
             </span>
           </button>
 
-          {/* Touch-friendly Mobile Social Row */}
+          {/* Single Centered Social Links Row (no duplicate overlay icons) */}
           {hasSocials && (
-            <div className="md:hidden mt-2.5">
+            <div className="mt-3.5 pt-3 border-t border-[#18181B]/8 flex justify-center">
               <SocialLinksRow
                 memberName={member.name}
                 socials={member.socials}
+                allowedPlatforms={member.cardSocialPlatforms}
                 variant="modal"
-                className="gap-2"
+                centered
+                className="gap-2.5"
               />
             </div>
           )}

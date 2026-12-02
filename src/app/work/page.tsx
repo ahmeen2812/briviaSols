@@ -1,44 +1,49 @@
 import type { Metadata } from "next";
 import {
   WORK_PAGE_CONTENT,
-  getPublishedProjects,
-  getAvailableWorkCategories,
-  getFeaturedHeroProjects,
+  getWorkCategoriesWithProjects,
 } from "@/data/projects";
-import { WorkPageClient } from "@/components/work";
+import { resolveWorkHeroMedia } from "@/lib/workMedia";
+import { buildWorkPageJsonLd } from "@/lib/seoSchema";
+import { WorkPageClient } from "@/components/work/WorkPageClient";
 
 export const metadata: Metadata = {
   title: WORK_PAGE_CONTENT.seo.title,
   description: WORK_PAGE_CONTENT.seo.description,
+  alternates: {
+    canonical: "/work",
+  },
   openGraph: {
     title: WORK_PAGE_CONTENT.seo.title,
     description: WORK_PAGE_CONTENT.seo.description,
+    url: "/work",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: WORK_PAGE_CONTENT.seo.title,
+    description: WORK_PAGE_CONTENT.seo.description,
   },
 };
 
 export default function WorkPage() {
-  const allPublishedProjects = getPublishedProjects();
-  const availableCategories = getAvailableWorkCategories();
-  const featured = getFeaturedHeroProjects();
-
-  const heroPrimaryProject =
-    featured.find((p) => p.id === "scoutine-agent-studio") ??
-    featured[0] ??
-    allPublishedProjects[0];
-
-  const heroSecondaryProject =
-    featured.find((p) => p.id === "hotel-solenne") ??
-    featured.find((p) => p.id !== heroPrimaryProject.id) ??
-    allPublishedProjects[1] ??
-    heroPrimaryProject;
+  const heroMedia = resolveWorkHeroMedia();
+  const categoriesWithProjects = getWorkCategoriesWithProjects();
+  const workJsonLd = buildWorkPageJsonLd(
+    WORK_PAGE_CONTENT.seo.title,
+    WORK_PAGE_CONTENT.seo.description
+  );
 
   return (
-    <WorkPageClient
-      allPublishedProjects={allPublishedProjects}
-      availableCategories={availableCategories}
-      heroPrimaryProject={heroPrimaryProject}
-      heroSecondaryProject={heroSecondaryProject}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(workJsonLd) }}
+      />
+      <WorkPageClient
+        heroMedia={heroMedia}
+        categoriesWithProjects={categoriesWithProjects}
+      />
+    </>
   );
 }

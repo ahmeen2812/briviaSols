@@ -213,6 +213,16 @@ body {
   border-color: var(--color-border-subtle);
 }
 
+/* Hide scrollbars cleanly while keeping smooth horizontal touch scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Footer Mobile Accordion CSS Grid Transition */
 .footer-accordion-content {
   display: grid;

@@ -32,9 +32,13 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Case Study | Brivya Solutions`,
     description: project.summary,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
     openGraph: {
       title: `${project.title} | Brivya Solutions Work`,
       description: project.summary,
+      url: `/work/${project.slug}`,
       images: [
         {
           url: project.coverImage,
