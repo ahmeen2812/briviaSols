@@ -1,0 +1,36 @@
+{
+  "id": "demo-atlas-workspace",
+  "name": "Atlas Workspace",
+  "category": "saas-platforms",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Structured product planning, sprint visibility, and team coordination.",
+  "description": "Atlas Workspace is a sample SaaS exhibition concept showing how multi-team roadmaps, structured milestone tables, and dependency tracking can live inside a single calm workspace.",
+  "audience": "Product teams, engineering leads, and multi-project studios",
+  "features": [
+    "Unified roadmap timeline with clean status columns",
+    "Cross-project milestone specs and ownership logs",
+    "Release-readiness and dependency ledger",
+    "Mobile companion agenda for quick triage"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": true,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/01-saas-platforms/demo-atlas-workspace/images/cover.webp",
+    "icon": "/products/01-saas-platforms/demo-atlas-workspace/images/icon.svg",
+    "screenshots": [
+      "/products/01-saas-platforms/demo-atlas-workspace/images/screen-01.webp",
+      "/products/01-saas-platforms/demo-atlas-workspace/images/screen-02.webp",
+      "/products/01-saas-platforms/demo-atlas-workspace/images/screen-03.webp"
+    ],
+    "mobile": "/products/01-saas-platforms/demo-atlas-workspace/images/mobile.webp"
+  }
+}

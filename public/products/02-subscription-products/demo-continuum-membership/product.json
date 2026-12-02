@@ -1,0 +1,36 @@
+{
+  "id": "demo-continuum-membership",
+  "name": "Continuum Membership",
+  "category": "subscription-products",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Member access portals, recurring release libraries, and account governance.",
+  "description": "Continuum Membership illustrates a subscription product architecture combining gated member collections, clean tier administration, and transparent billing history.",
+  "audience": "Independent publishers, technical memberships, and B2B hubs",
+  "features": [
+    "Structured tier permissions and active seat governance",
+    "Curated release vault with saved reading progress",
+    "Invoice ledger and subscription lifecycle controls",
+    "Dedicated mobile member pass for briefings"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": true,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/02-subscription-products/demo-continuum-membership/images/cover.webp",
+    "icon": "/products/02-subscription-products/demo-continuum-membership/images/icon.svg",
+    "screenshots": [
+      "/products/02-subscription-products/demo-continuum-membership/images/screen-01.webp",
+      "/products/02-subscription-products/demo-continuum-membership/images/screen-02.webp",
+      "/products/02-subscription-products/demo-continuum-membership/images/screen-03.webp"
+    ],
+    "mobile": "/products/02-subscription-products/demo-continuum-membership/images/mobile.webp"
+  }
+}

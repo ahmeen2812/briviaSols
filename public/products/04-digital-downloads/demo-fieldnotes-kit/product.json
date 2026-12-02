@@ -1,0 +1,36 @@
+{
+  "id": "demo-fieldnotes-kit",
+  "name": "Fieldnotes Digital Kit",
+  "category": "digital-downloads",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Editorial technical documentation kits, specification blueprints, and templates.",
+  "description": "Fieldnotes Digital Kit showcases how structured digital downloads—architecture discovery playbooks, grid specifications, and audit checklists—can be presented with editorial precision.",
+  "audience": "Design systems teams, software architects, and technical founders",
+  "features": [
+    "Specification templates built on Swiss editorial grids",
+    "Technical discovery and QA audit workbook spreads",
+    "Versioned asset package ready for team adoption",
+    "Mobile-readable pocket field manual formatting"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/04-digital-downloads/demo-fieldnotes-kit/images/cover.webp",
+    "icon": "/products/04-digital-downloads/demo-fieldnotes-kit/images/icon.svg",
+    "screenshots": [
+      "/products/04-digital-downloads/demo-fieldnotes-kit/images/screen-01.webp",
+      "/products/04-digital-downloads/demo-fieldnotes-kit/images/screen-02.webp",
+      "/products/04-digital-downloads/demo-fieldnotes-kit/images/screen-03.webp"
+    ],
+    "mobile": "/products/04-digital-downloads/demo-fieldnotes-kit/images/mobile.webp"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "new-subscription-products-product",
+  "name": "New Subscription Product Product",
+  "category": "subscription-products",
+  "eyebrow": "SUBSCRIPTION PRODUCTS",
+  "tagline": "Clear single-sentence summary of what your product enables.",
+  "description": "Replace this description with real details about the product architecture, workflow, and practical business purpose.",
+  "audience": "Target users and teams",
+  "features": [
+    "First concrete capability",
+    "Second concrete capability",
+    "Third concrete capability"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "draft",
+  "isDemo": false,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/02-subscription-products/new-subscription-products-product/images/cover.webp",
+    "icon": "/products/02-subscription-products/new-subscription-products-product/images/icon.svg",
+    "screenshots": [
+      "/products/02-subscription-products/new-subscription-products-product/images/screen-01.webp",
+      "/products/02-subscription-products/new-subscription-products-product/images/screen-02.webp",
+      "/products/02-subscription-products/new-subscription-products-product/images/screen-03.webp"
+    ],
+    "mobile": "/products/02-subscription-products/new-subscription-products-product/images/mobile.webp"
+  }
+}

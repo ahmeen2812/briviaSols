@@ -1,0 +1,35 @@
+{
+  "id": "new-digital-downloads-product",
+  "name": "New Digital Download Product",
+  "category": "digital-downloads",
+  "eyebrow": "DIGITAL DOWNLOADS",
+  "tagline": "Clear single-sentence summary of what your product enables.",
+  "description": "Replace this description with real details about the product architecture, workflow, and practical business purpose.",
+  "audience": "Target users and teams",
+  "features": [
+    "First concrete capability",
+    "Second concrete capability",
+    "Third concrete capability"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "draft",
+  "isDemo": false,
+  "visibleOnSite": true,
+  "featured": false,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/04-digital-downloads/new-digital-downloads-product/images/cover.webp",
+    "icon": "/products/04-digital-downloads/new-digital-downloads-product/images/icon.svg",
+    "screenshots": [
+      "/products/04-digital-downloads/new-digital-downloads-product/images/screen-01.webp",
+      "/products/04-digital-downloads/new-digital-downloads-product/images/screen-02.webp",
+      "/products/04-digital-downloads/new-digital-downloads-product/images/screen-03.webp"
+    ],
+    "mobile": "/products/04-digital-downloads/new-digital-downloads-product/images/mobile.webp"
+  }
+}

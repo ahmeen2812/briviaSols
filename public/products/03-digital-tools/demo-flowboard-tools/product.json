@@ -1,0 +1,36 @@
+{
+  "id": "demo-flowboard-tools",
+  "name": "Flowboard Tools",
+  "category": "digital-tools",
+  "eyebrow": "DEMO / SAMPLE PRODUCT",
+  "tagline": "Keyboard-first workflow orchestration, batch staging, and execution tools.",
+  "description": "Flowboard Tools demonstrates a focused productivity utility built for operational speed—combining ordered workflow lanes, step validation, and fast command navigation.",
+  "audience": "Operations specialists, agencies, and workflow builders",
+  "features": [
+    "Ordered workflow staging canvas with rule inspector",
+    "Deterministic validation checks before execution",
+    "Command-palette keyboard shortcuts across views",
+    "Mobile quick-queue triage for rapid approvals"
+  ],
+  "pricing": null,
+  "pricingModel": null,
+  "status": "demo",
+  "isDemo": true,
+  "visibleOnSite": true,
+  "featured": true,
+  "links": {
+    "website": null,
+    "demo": null,
+    "purchase": null
+  },
+  "media": {
+    "cover": "/products/03-digital-tools/demo-flowboard-tools/images/cover.webp",
+    "icon": "/products/03-digital-tools/demo-flowboard-tools/images/icon.svg",
+    "screenshots": [
+      "/products/03-digital-tools/demo-flowboard-tools/images/screen-01.webp",
+      "/products/03-digital-tools/demo-flowboard-tools/images/screen-02.webp",
+      "/products/03-digital-tools/demo-flowboard-tools/images/screen-03.webp"
+    ],
+    "mobile": "/products/03-digital-tools/demo-flowboard-tools/images/mobile.webp"
+  }
+}
