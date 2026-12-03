@@ -40,8 +40,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         toAbsoluteAssetUrl("/images/team/samavia.jpeg"),
         toAbsoluteAssetUrl("/images/team/raheela-ahsan.jpg"),
         toAbsoluteAssetUrl("/images/team/mudassar-hussain.jpeg"),
+        toAbsoluteAssetUrl("/images/team/Aleem.png"),
         toAbsoluteAssetUrl("/images/team/team.jpg"),
       ],
+    },
+    {
+      url: `${SITE_URL}/leadership/ahmed-touqeer-raan`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [toAbsoluteAssetUrl("/images/team/Ahmed Touqeer Raan.png")],
     },
     {
       url: `${SITE_URL}/start-project`,

@@ -435,6 +435,61 @@ export const teamMembers: readonly TeamMember[] = [
     },
     displayOrder: 3,
   },
+
+  // ===========================================================================
+  // 06 — ABDUL ALEEM ARSHAD (Junior Front-End Web Developer)
+  // ===========================================================================
+  {
+    id: "abdul-aleem-arshad",
+    name: "Abdul Aleem Arshad",
+    role: "Junior Front-End Web Developer",
+    category: "employee",
+    gender: "male",
+    isPlaceholder: false,
+
+    image: "/images/team/Aleem.png",
+    imageAlt:
+      "Abdul Aleem Arshad, Junior Front-End Web Developer at Brivya Solutions",
+    imagePosition: "50% 15%",
+
+    experience: "Front-end UI engineering & responsive web interfaces",
+    shortBio:
+      "Junior Front-End Web Developer building responsive web interfaces, reusable UI components, and modern user experiences at Brivya Solutions.",
+
+    bio: [
+      "Abdul Aleem Arshad is a Junior Front-End Web Developer at Brivya Solutions, contributing to clean, responsive user interfaces and modern web experiences across client projects.",
+      "He works closely with the engineering team using modern HTML, CSS, Tailwind CSS, JavaScript, and React/Next.js component workflows—translating design layouts into accessible, mobile-ready pages.",
+      "At Brivya Solutions, Aleem focuses on front-end precision, cross-browser reliability, and smooth interactive polish across websites and web applications.",
+    ],
+
+    highlightTerms: [
+      "Front-End Development",
+      "Responsive UI",
+      "React & Next.js",
+      "Tailwind CSS",
+    ],
+
+    cardSocialPlatforms: ["linkedin", "instagram", "facebook"],
+    socials: {
+      linkedin: {
+        enabled: true,
+        url: "https://www.linkedin.com/in/abdul-aleem-arshad-malik-45156439a/",
+      },
+      github: { enabled: false, url: "" },
+      x: { enabled: false, url: "" },
+      instagram: {
+        enabled: true,
+        url: "https://www.instagram.com/a.aleem_malik018/",
+      },
+      tiktok: { enabled: false, url: "" },
+      facebook: {
+        enabled: true,
+        url: "https://web.facebook.com/profile.php?id=61574261412098",
+      },
+      ...EMPTY_EXTRA_SOCIALS,
+    },
+    displayOrder: 4,
+  },
 ];
 
 /**

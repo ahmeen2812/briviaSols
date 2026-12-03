@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import Link from "next/link";
 import { TeamMember, ABOUT_CONTENT } from "@/config/team";
 import { LeadershipFounderCard } from "./LeadershipFounderCard";
 import { TeamMemberCard } from "./TeamMemberCard";
@@ -144,22 +145,31 @@ export const LeadershipSection: React.FC<LeadershipSectionProps> = ({
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  onSelectMember(ceo, e.currentTarget, {
-                    left: rect.left,
-                    top: rect.top,
-                    width: rect.width,
-                    height: rect.height,
-                  });
-                }}
-                className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#06162C] bg-[#06162C] px-5 py-2.5 font-sans text-[13px] font-semibold text-white transition-colors duration-200 hover:border-[#0A5FD7] hover:bg-[#0A5FD7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7]"
-              >
-                <span>View Full Profile</span>
-                <span aria-hidden="true">→</span>
-              </button>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    onSelectMember(ceo, e.currentTarget, {
+                      left: rect.left,
+                      top: rect.top,
+                      width: rect.width,
+                      height: rect.height,
+                    });
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#06162C] bg-[#06162C] px-5 py-2.5 font-sans text-[13px] font-semibold text-white transition-colors duration-200 hover:border-[#0A5FD7] hover:bg-[#0A5FD7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A5FD7]"
+                >
+                  <span>View Full Profile</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <Link
+                  href="/leadership/ahmed-touqeer-raan"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-[#F8FAFC] px-4 py-2.5 font-sans text-[13px] font-semibold text-[#06162C] transition-colors duration-200 hover:border-[#0A5FD7]/50 hover:bg-[#EEF4FC] hover:text-[#0A5FD7]"
+                >
+                  <span>CEO Bio &amp; Credentials</span>
+                </Link>
+              </div>
             </div>
           </div>
         )}

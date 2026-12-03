@@ -25,6 +25,9 @@ export const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
     },
     ref
   ) => {
+    const initialDisplayValue =
+      data.numericValue < 10 ? `0${data.numericValue}` : `${data.numericValue}`;
+
     return (
       <div
         ref={ref}
@@ -60,12 +63,13 @@ export const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
             className="pointer-events-none absolute inset-x-0 bottom-[-2px] h-[2px] rounded-full bg-gradient-to-r from-[#0A5FD7] to-[#1675F8] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-x-100"
           />
 
-          {/* Tabular Display Number */}
+          {/* Tabular Display Number (SSR renders real verified value for crawlers before GSAP count-up) */}
           <span
             ref={numberRef}
+            suppressHydrationWarning
             className="relative z-10 font-sans font-bold text-[34px] sm:text-[38px] lg:text-[42px] text-[#06162C] leading-none tracking-[-0.02em] tabular-nums"
           >
-            0
+            {initialDisplayValue}
           </span>
 
           {/* Suffix */}

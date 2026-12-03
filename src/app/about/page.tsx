@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     "Samavia Arshad Google Ads Meta Ads Brivya Solutions",
     "Raheela Ahsan Brivya Solutions",
     "Mudassar Hussain Brivya Solutions",
+    "Abdul Aleem Arshad Brivya Solutions",
     "Brivya Solutions Leadership",
   ],
   alternates: {
