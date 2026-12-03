@@ -20,7 +20,7 @@ export function getServicePillarMetadata(pillarId: string): Metadata {
     .join(", ")} by Brivya Solutions.`;
 
   return {
-    title: pillar.title,
+    title,
     description,
     keywords: [
       pillar.title,

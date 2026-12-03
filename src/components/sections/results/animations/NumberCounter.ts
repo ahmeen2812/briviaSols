@@ -13,12 +13,13 @@ export interface CounterAnimationTarget {
 
 export function runPermanentCountUp(
   targets: readonly CounterAnimationTarget[],
-  durationSec: number = 1.3
+  durationSec: number = 0.75
 ): void {
   targets.forEach(({ element, targetNumber }) => {
     if (!element) return;
 
-    const proxy = { val: 0 };
+    const startValue = Math.max(1, Math.floor(targetNumber * 0.7));
+    const proxy = { val: startValue };
 
     gsap.to(proxy, {
       val: targetNumber,

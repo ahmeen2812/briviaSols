@@ -9,11 +9,8 @@ import { SITE_URL, buildSiteWideSeoJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default:
-      "Brivya Solutions | Digital Products, Web Engineering, Ads & AI Automation",
-    template: "%s | Brivya Solutions",
-  },
+  title:
+    "Brivya Solutions | Digital Products, Web Engineering, Ads & AI Automation",
   description:
     "Brivya Solutions — founded by CEO Ahmed Touqeer Raan and COO Aqsa Imran — engineers custom websites, SaaS platforms, Google & Meta Ads, AI automation, cloud systems, and Office & Google add-ons.",
   applicationName: "Brivya Solutions",

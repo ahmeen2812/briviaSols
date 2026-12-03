@@ -381,56 +381,51 @@ export const teamMembers: readonly TeamMember[] = [
   },
 
   // ===========================================================================
-  // 05 — MUDASSAR HUSSAIN (Frontend Developer & Client Growth Specialist)
+  // 05 — MUDASSAR HUSSAIN (Junior Web Developer)
   // ===========================================================================
   {
     id: "mudassar-hussain",
     name: "Mudassar Hussain",
-    role: "Frontend Developer & Client Growth Specialist",
+    role: "Junior Web Developer",
     category: "employee",
     gender: "male",
     isPlaceholder: false,
 
     image: "/images/team/mudassar-hussain.jpeg",
-    imageAlt:
-      "Mudassar Hussain, Frontend Developer & Client Growth Specialist at Brivya Solutions",
+    imageAlt: "Mudassar Hussain, Junior Web Developer at Brivya Solutions",
     imagePosition: "50% 20%",
 
-    experience: "Frontend engineering & B2B client acquisition",
+    experience: "Web development & responsive UI engineering",
     shortBio:
-      "Frontend Developer crafting responsive React & Next.js interfaces while driving outbound growth discovery and new client partnerships for Brivya Solutions.",
+      "Junior Web Developer building clean, responsive React & Next.js interfaces and modern web experiences at Brivya Solutions.",
 
     bio: [
-      "Mudassar Hussain serves as Frontend Developer & Client Growth Specialist at Brivya Solutions, combining modern interface engineering with proactive business development.",
-      "On the technical side, he builds clean, responsive frontend experiences in React, Next.js, and Tailwind CSS—turning design systems into fast, accessible production interfaces.",
-      "On the growth side, Mudassar actively scouts high-potential client opportunities, manages outbound discovery, and connects founders and businesses with Brivya Solutions' engineering and marketing capabilities.",
+      "Mudassar Hussain serves as a Junior Web Developer at Brivya Solutions, building responsive interfaces and modern web experiences across client and internal projects.",
+      "He works with React, Next.js, Tailwind CSS, and modern web standards—translating product layouts into clean, accessible, production-ready frontend code.",
+      "Collaborating closely with the Brivya Solutions engineering team, Mudassar helps maintain high interface precision, cross-device responsiveness, and dependable front-end execution.",
     ],
 
     highlightTerms: [
-      "Frontend Development",
+      "Web Development",
+      "Front-End Engineering",
       "React & Next.js",
-      "Client Acquisition",
-      "Growth Discovery",
+      "Responsive UI",
     ],
 
-    // Temporary dummy socials until real URLs are supplied
-    cardSocialPlatforms: ["linkedin", "github", "x"],
+    cardSocialPlatforms: ["linkedin", "facebook"],
     socials: {
       linkedin: {
         enabled: true,
-        url: "https://www.linkedin.com/in/mudassar-hussain-brivya-placeholder",
+        url: "https://www.linkedin.com/in/mudassar-hussain-597655398?utm_source=share_via&utm_content=profile&utm_medium=member_android",
       },
-      github: {
-        enabled: true,
-        url: "https://github.com/mudassar-hussain-brivya-placeholder",
-      },
-      x: {
-        enabled: true,
-        url: "https://x.com/mudassar_brivya_placeholder",
-      },
+      github: { enabled: false, url: "" },
+      x: { enabled: false, url: "" },
       instagram: { enabled: false, url: "" },
       tiktok: { enabled: false, url: "" },
-      facebook: { enabled: false, url: "" },
+      facebook: {
+        enabled: true,
+        url: "https://www.facebook.com/share/1G5Z8nwHbE/",
+      },
       ...EMPTY_EXTRA_SOCIALS,
     },
     displayOrder: 3,
