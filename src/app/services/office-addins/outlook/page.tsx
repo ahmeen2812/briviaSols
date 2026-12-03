@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: OUTLOOK_ADDIN_CONTENT.seo.title,
   description: OUTLOOK_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/office-addins/outlook",
+  },
 };
 
 export default function OutlookAddinPage() {

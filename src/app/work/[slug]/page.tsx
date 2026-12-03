@@ -6,6 +6,7 @@ import {
   getRelatedProjects,
 } from "@/data/projects";
 import { CaseStudyView } from "@/components/work";
+import { buildCaseStudyJsonLd } from "@/lib/seoSchema";
 
 export const dynamicParams = false;
 
@@ -64,6 +65,21 @@ export default async function WorkCaseStudyPage({
   }
 
   const relatedProjects = getRelatedProjects(project, 3);
+  const caseStudyJsonLd = buildCaseStudyJsonLd({
+    slug: project.slug,
+    title: project.title,
+    summary: project.summary,
+    coverImage: project.coverImage,
+    discipline: project.category,
+  });
 
-  return <CaseStudyView project={project} relatedProjects={relatedProjects} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
+      />
+      <CaseStudyView project={project} relatedProjects={relatedProjects} />
+    </>
+  );
 }

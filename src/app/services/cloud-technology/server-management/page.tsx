@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: SERVER_MANAGEMENT_CONTENT.seo.title,
   description: SERVER_MANAGEMENT_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/cloud-technology/server-management",
+  },
 };
 
 export default function ServerManagementPage() {

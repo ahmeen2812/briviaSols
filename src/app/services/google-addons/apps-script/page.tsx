@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: APPS_SCRIPT_ADDIN_CONTENT.seo.title,
   description: APPS_SCRIPT_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-addons/apps-script",
+  },
 };
 
 export default function AppsScriptAddinPage() {

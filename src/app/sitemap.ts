@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICE_PILLARS } from "@/config/servicesMegaMenu";
 import { getPublishedProjects } from "@/data/projects";
-import { SITE_URL } from "@/lib/seoSchema";
+import { SITE_URL, toAbsoluteAssetUrl } from "@/lib/seoSchema";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -12,6 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [
+        toAbsoluteAssetUrl("/images/Brivya Solutions Brand Identity Board.png"),
+        toAbsoluteAssetUrl("/images/logo.png"),
+      ],
     },
     {
       url: `${SITE_URL}/work`,
@@ -30,6 +34,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
+      images: [
+        toAbsoluteAssetUrl("/images/team/Ahmed Touqeer Raan.png"),
+        toAbsoluteAssetUrl("/images/team/aqsa-imran.jpg"),
+        toAbsoluteAssetUrl("/images/team/samavia.jpeg"),
+        toAbsoluteAssetUrl("/images/team/raheela-ahsan.jpg"),
+        toAbsoluteAssetUrl("/images/team/mudassar-hussain.jpeg"),
+        toAbsoluteAssetUrl("/images/team/team.jpg"),
+      ],
     },
     {
       url: `${SITE_URL}/start-project`,
@@ -64,6 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
+      images: [toAbsoluteAssetUrl(project.coverImage)],
     })
   );
 

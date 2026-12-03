@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: WORD_ADDIN_CONTENT.seo.title,
   description: WORD_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/office-addins/word",
+  },
 };
 
 export default function WordAddinPage() {

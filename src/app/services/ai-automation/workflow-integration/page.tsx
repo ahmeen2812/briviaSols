@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: WORKFLOW_INTEGRATION_CONTENT.seo.title,
   description: WORKFLOW_INTEGRATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/workflow-integration",
+  },
 };
 
 export default function WorkflowIntegrationPage() {

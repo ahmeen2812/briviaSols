@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: ROI_OPTIMIZATION_CONTENT.seo.title,
   description: ROI_OPTIMIZATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/roi-optimization",
+  },
 };
 
 export default function RoiOptimizationPage() {

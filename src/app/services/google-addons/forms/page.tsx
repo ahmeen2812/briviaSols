@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: FORMS_ADDIN_CONTENT.seo.title,
   description: FORMS_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-addons/forms",
+  },
 };
 
 export default function FormsAddinPage() {

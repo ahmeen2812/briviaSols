@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: CAMPAIGN_MANAGEMENT_CONTENT.seo.title,
   description: CAMPAIGN_MANAGEMENT_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/management",
+  },
 };
 
 export default function CampaignManagementPage() {

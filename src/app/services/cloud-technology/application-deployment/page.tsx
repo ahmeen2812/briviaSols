@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: APPLICATION_DEPLOYMENT_CONTENT.seo.title,
   description: APPLICATION_DEPLOYMENT_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/cloud-technology/application-deployment",
+  },
 };
 
 export default function ApplicationDeploymentPage() {

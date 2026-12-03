@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: DATABASE_SYSTEMS_CONTENT.seo.title,
   description: DATABASE_SYSTEMS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/database-systems",
+  },
 };
 
 export default function DatabaseSystemsPage() {

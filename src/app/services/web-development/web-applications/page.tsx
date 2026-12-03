@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: WEB_APPLICATIONS_CONTENT.seo.title,
   description: WEB_APPLICATIONS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/web-applications",
+  },
 };
 
 export default function WebApplicationsPage() {

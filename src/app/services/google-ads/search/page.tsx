@@ -14,6 +14,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: GOOGLE_SEARCH_ADS_CONTENT.seo.title,
   description: GOOGLE_SEARCH_ADS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/search",
+  },
 };
 
 export default function GoogleSearchAdsPage() {

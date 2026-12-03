@@ -14,6 +14,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: CONVERSION_TRACKING_CONTENT.seo.title,
   description: CONVERSION_TRACKING_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/conversion-tracking",
+  },
 };
 
 export default function ConversionTrackingPage() {

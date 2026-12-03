@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: PROCESS_AUTOMATION_CONTENT.seo.title,
   description: PROCESS_AUTOMATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/process-automation",
+  },
 };
 
 export default function ProcessAutomationPage() {

@@ -4,16 +4,40 @@ import {
   AsymmetricalContactPanels,
 } from "@/components/sections/inquiry";
 import { Footer } from "@/components/footer";
+import { buildContactPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "Start a Project | Brivya Solutions",
   description:
     "Let's discuss the work ahead. Discuss your web development, customer acquisition, or business automation project with Brivya Solutions.",
+  alternates: {
+    canonical: "/start-project",
+  },
+  openGraph: {
+    title: "Start a Project | Brivya Solutions",
+    description:
+      "Consult with Brivya Solutions and Founder & CEO Ahmed Touqeer Raan on custom web builds, SaaS products, paid ads, and AI automation.",
+    url: "/start-project",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@brivyasolutions",
+    title: "Start a Project | Brivya Solutions",
+    description:
+      "Launch your next website, SaaS product, ad growth campaign, or automation workflow with Brivya Solutions.",
+  },
 };
 
 export default function StartProjectPage() {
+  const contactJsonLd = buildContactPageJsonLd();
+
   return (
     <div className="relative w-full overflow-hidden bg-[#F4F7FC] select-none">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       {/* 
         Container Padding:
         pt-6 to pt-10 establishes breathing space under the floating navbar

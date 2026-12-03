@@ -329,7 +329,7 @@ export function ProductDetailModal({
                   />
                   <span>
                     Illustrative demonstration product entry prepared for the
-                    Brivia Solutions digital collection.
+                    Brivya Solutions digital collection.
                   </span>
                 </div>
               )}

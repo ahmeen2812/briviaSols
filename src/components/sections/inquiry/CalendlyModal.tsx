@@ -133,7 +133,7 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
             </span>
             <span className="text-slate-300">|</span>
             <span className="font-sans text-xs sm:text-sm font-bold text-[#06162C]">
-              Brivia Solutions
+              Brivya Solutions
             </span>
           </div>
 
@@ -162,7 +162,7 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
                 Loading Live Calendar...
               </span>
               <span className="mt-1 font-mono text-[11px] text-[#64748B]">
-                Connecting to Brivia Solutions schedule
+                Connecting to Brivya Solutions schedule
               </span>
             </div>
           )}

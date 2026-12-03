@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: INSTAGRAM_ADS_CONTENT.seo.title,
   description: INSTAGRAM_ADS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/instagram",
+  },
 };
 
 export default function InstagramAdsPage() {

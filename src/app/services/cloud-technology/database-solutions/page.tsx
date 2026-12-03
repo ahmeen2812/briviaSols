@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: DATABASE_SOLUTIONS_CONTENT.seo.title,
   description: DATABASE_SOLUTIONS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/cloud-technology/database-solutions",
+  },
 };
 
 export default function DatabaseSolutionsPage() {

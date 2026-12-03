@@ -6,8 +6,22 @@ import {
   TeamMember,
 } from "@/config/team";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://brivya.com";
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+  "https://www.brivyasols.live";
+
+export const SITE_URL = rawSiteUrl.startsWith("http")
+  ? rawSiteUrl
+  : `https://${rawSiteUrl}`;
+
+export function toAbsoluteAssetUrl(assetPath: string): string {
+  if (!assetPath) return SITE_URL;
+  if (assetPath.startsWith("http://") || assetPath.startsWith("https://")) {
+    return encodeURI(assetPath);
+  }
+  const normalized = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+  return `${SITE_URL}${encodeURI(normalized)}`;
+}
 
 function isVerifiedPublicUrl(url: string): boolean {
   const trimmed = url.trim();
@@ -30,14 +44,37 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_CONTACT.companyName,
-    alternateName: ["Brivya", "Brivya Tech Studio"],
+    legalName: "Brivya Solutions",
+    alternateName: [
+      "Brivya Solutions",
+      "Brivya",
+      "brivyasols.live",
+      "Brivya Tech Studio",
+    ],
     url: SITE_URL,
+    mainEntityOfPage: SITE_URL,
+    slogan: "We build digital products. We acquire customers. We automate growth.",
     description:
-      "Brivya Solutions is a digital product studio and customer acquisition engineering agency led by Founder & CEO Ahmed Touqeer Raan — specializing in Web Development, Google Ads, Meta Ads, AI & Business Automation, Cloud Solutions, Office Add-ins, and Google Workspace Add-ons.",
+      "Brivya Solutions (brivyasols.live) is a digital product studio and customer acquisition engineering agency led by Founder & CEO Ahmed Touqeer Raan — specializing in Web Development, Google Ads, Meta Ads, AI & Business Automation, Cloud Solutions, Microsoft Office Add-ins, and Google Workspace Add-ons.",
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/logo.png`,
+      url: toAbsoluteAssetUrl("/images/logo.png"),
+      contentUrl: toAbsoluteAssetUrl("/images/logo.png"),
+      caption: "Brivya Solutions Official Logo",
     },
+    image: toAbsoluteAssetUrl("/images/Brivya Solutions Brand Identity Board.png"),
+    areaServed: "Worldwide",
+    knowsAbout: [
+      "Web Development & Custom Software",
+      "SaaS Product Engineering",
+      "Google Ads Performance Marketing",
+      "Meta Ads & Social Growth",
+      "AI & Business Process Automation",
+      "Autonomous AI Agents",
+      "Cloud & Technology Solutions",
+      "Microsoft Office Add-in Development",
+      "Google Workspace Add-ons Development",
+    ],
     email: SITE_CONTACT.channels.email,
     telephone: SITE_CONTACT.channels.phone,
     founder: {
@@ -55,6 +92,7 @@ export function buildOrganizationJsonLd() {
       contactType: "customer service",
       email: SITE_CONTACT.channels.email,
       telephone: SITE_CONTACT.channels.phone,
+      url: `${SITE_URL}/start-project`,
       availableLanguage: ["English"],
     },
     ...(companySameAs.length > 0 ? { sameAs: companySameAs } : {}),
@@ -64,6 +102,9 @@ export function buildOrganizationJsonLd() {
 export function buildAhmedFounderJsonLd() {
   const ahmed = teamMembers.find((member) => member.id === "ahmed-toqeer-r");
   const activeVerifiedSocials = getMemberVerifiedSocials(ahmed);
+  const portraitUrl = toAbsoluteAssetUrl(
+    ahmed?.image ?? "/images/team/Ahmed Touqeer Raan.png"
+  );
 
   return {
     "@type": "Person",
@@ -75,13 +116,15 @@ export function buildAhmedFounderJsonLd() {
       "Ahmed Raan",
       "Ahmed",
       "Ahmed Toqeer Raan",
+      "Ahmed Touqeer Raan CEO",
+      "Ahmed Touqeer Raan Brivya Solutions",
     ],
     givenName: "Ahmed",
     additionalName: "Touqeer",
     familyName: "Raan",
     jobTitle: "Founder & Chief Executive Officer (CEO)",
     disambiguatingDescription:
-      "Founder & Chief Executive Officer (CEO) of Brivya Solutions — software architect specializing in full-stack & frontend engineering, MERN stack, AI agents, AI automation, Google Workspace add-ons, and Microsoft Office add-ins.",
+      "Founder & Chief Executive Officer (CEO) of Brivya Solutions (www.brivyasols.live) — software architect specializing in full-stack & frontend engineering, MERN stack, AI agents, AI automation, Google Workspace add-ons, and Microsoft Office add-ins.",
     hasOccupation: {
       "@type": "Occupation",
       name: "Chief Executive Officer & Full-Stack Software Architect",
@@ -95,9 +138,17 @@ export function buildAhmedFounderJsonLd() {
     affiliation: {
       "@id": `${SITE_URL}/#organization`,
     },
+    brand: {
+      "@id": `${SITE_URL}/#organization`,
+    },
     url: `${SITE_URL}/about`,
     mainEntityOfPage: `${SITE_URL}/about`,
-    image: `${SITE_URL}${ahmed?.image ?? "/images/team/Ahmed Touqeer Raan.png"}`,
+    image: {
+      "@type": "ImageObject",
+      url: portraitUrl,
+      contentUrl: portraitUrl,
+      caption: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
+    },
     description:
       ahmed?.shortBio ??
       "Founder & CEO of Brivya Solutions — full-stack, frontend & MERN architect leading software engineering, AI agents, AI automation, and Google & Microsoft add-on systems.",
@@ -134,7 +185,7 @@ function buildPersonEntityJsonLd(memberId: string, fragmentId: string) {
       "@id": `${SITE_URL}/#organization`,
     },
     url: `${SITE_URL}/about`,
-    image: `${SITE_URL}${member.image}`,
+    image: toAbsoluteAssetUrl(member.image),
     description: member.shortBio,
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
@@ -149,18 +200,27 @@ export function buildWebSiteAndSitelinksJsonLd() {
     })),
     {
       name: "Selected Work & Case Studies",
-      description: "Explore deployed websites, AI automation systems, cloud builds, and verified ad results.",
+      description:
+        "Explore deployed websites, AI automation systems, cloud builds, and verified ad results by Brivya Solutions.",
       url: `${SITE_URL}/work`,
     },
     {
       name: "Digital Products",
-      description: "Explore VaultPulse, ProofGrid, FieldFlow, SignalDock, RelayDesk, and VoiceBook AI.",
+      description:
+        "Explore VaultPulse, ProofGrid, FieldFlow, SignalDock, RelayDesk, and VoiceBook AI by Brivya Solutions.",
       url: `${SITE_URL}/products`,
     },
     {
       name: "About Brivya Solutions",
-      description: "Meet Founder & CEO Ahmed Touqeer Raan, Co-Founder & COO Aqsa Imran, and our team.",
+      description:
+        "Meet Founder & CEO Ahmed Touqeer Raan, Co-Founder & COO Aqsa Imran, and our team.",
       url: `${SITE_URL}/about`,
+    },
+    {
+      name: "Start a Project",
+      description:
+        "Discuss your custom website, SaaS build, paid ads growth, or AI automation system with Brivya Solutions.",
+      url: `${SITE_URL}/start-project`,
     },
   ];
 
@@ -169,8 +229,15 @@ export function buildWebSiteAndSitelinksJsonLd() {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_CONTACT.companyName,
+      alternateName: ["Brivya Solutions", "brivyasols.live", "Brivya"],
       url: SITE_URL,
       publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      creator: {
+        "@id": `${SITE_URL}/#ahmed-toqeer-r`,
+      },
+      about: {
         "@id": `${SITE_URL}/#organization`,
       },
       inLanguage: "en-US",
@@ -228,13 +295,118 @@ export function buildAboutPageJsonLd() {
         url: `${SITE_URL}/about`,
         name: "About Brivya Solutions — Ahmed Touqeer Raan (CEO) & Leadership",
         description:
-          "Leadership profile of Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, alongside Co-Founder & COO Aqsa Imran and Raheela Ahsan.",
+          "Leadership profile of Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, alongside Co-Founder & COO Aqsa Imran, Samavia Arshad, Raheela Ahsan, and Mudassar Hussain.",
+        primaryImageOfPage: toAbsoluteAssetUrl("/images/team/Ahmed Touqeer Raan.png"),
         mainEntity: {
           "@id": `${SITE_URL}/#ahmed-toqeer-r`,
         },
         about: {
           "@id": `${SITE_URL}/#organization`,
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Brivya Solutions",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About & Leadership",
+            item: `${SITE_URL}/about`,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildProductsPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationJsonLd(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/products#collection`,
+        name: "Digital Products | Brivya Solutions",
+        description:
+          "Original SaaS platforms, subscription applications, productivity utilities, and digital toolkits crafted by Brivya Solutions under Founder & CEO Ahmed Touqeer Raan.",
+        url: `${SITE_URL}/products`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Brivya Solutions", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Digital Products", item: `${SITE_URL}/products` },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildContactPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationJsonLd(),
+      {
+        "@type": "ContactPage",
+        "@id": `${SITE_URL}/start-project#page`,
+        name: "Start a Project | Brivya Solutions",
+        description:
+          "Consult with Brivya Solutions and Founder & CEO Ahmed Touqeer Raan on custom websites, SaaS builds, Google & Meta Ads, AI automation, and Workspace add-ons.",
+        url: `${SITE_URL}/start-project`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Brivya Solutions", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Start a Project", item: `${SITE_URL}/start-project` },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildCaseStudyJsonLd(project: {
+  slug: string;
+  title: string;
+  summary: string;
+  coverImage: string;
+  discipline?: string;
+}) {
+  const fullUrl = `${SITE_URL}/work/${project.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${fullUrl}#case-study`,
+        name: project.title,
+        description: project.summary,
+        url: fullUrl,
+        image: toAbsoluteAssetUrl(project.coverImage),
+        ...(project.discipline ? { genre: project.discipline } : {}),
+        creator: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        author: { "@id": `${SITE_URL}/#ahmed-toqeer-r` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Brivya Solutions", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/work` },
+          { "@type": "ListItem", position: 3, name: project.title, item: fullUrl },
+        ],
       },
     ],
   };

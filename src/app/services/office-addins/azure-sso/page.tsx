@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: AZURE_SSO_CONTENT.seo.title,
   description: AZURE_SSO_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/office-addins/azure-sso",
+  },
 };
 
 export default function AzureSsoPage() {

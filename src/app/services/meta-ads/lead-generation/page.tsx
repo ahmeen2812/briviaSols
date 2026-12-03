@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: LEAD_GENERATION_CONTENT.seo.title,
   description: LEAD_GENERATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/lead-generation",
+  },
 };
 
 export default function LeadGenerationPage() {

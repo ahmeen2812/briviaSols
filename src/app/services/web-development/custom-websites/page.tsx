@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: CUSTOM_WEBSITES_CONTENT.seo.title,
   description: CUSTOM_WEBSITES_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/custom-websites",
+  },
 };
 
 export default function CustomWebsitesPage() {

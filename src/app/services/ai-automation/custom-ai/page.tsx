@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: CUSTOM_AI_SOLUTIONS_CONTENT.seo.title,
   description: CUSTOM_AI_SOLUTIONS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/custom-solutions",
+  },
 };
 
 export default function CustomAiPage() {

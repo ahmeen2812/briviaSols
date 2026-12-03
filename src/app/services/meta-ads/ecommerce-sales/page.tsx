@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: ECOMMERCE_SALES_CONTENT.seo.title,
   description: ECOMMERCE_SALES_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/ecommerce-sales",
+  },
 };
 
 export default function EcommerceSalesPage() {

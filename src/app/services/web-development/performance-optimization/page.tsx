@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: PERFORMANCE_OPTIMIZATION_CONTENT.seo.title,
   description: PERFORMANCE_OPTIMIZATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/performance-optimization",
+  },
 };
 
 export default function PerformanceOptimizationPage() {

@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: AI_CHATBOTS_CONTENT.seo.title,
   description: AI_CHATBOTS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/chatbots",
+  },
 };
 
 export default function ChatbotsPage() {

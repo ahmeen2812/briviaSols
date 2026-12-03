@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: ECOMMERCE_CONTENT.seo.title,
   description: ECOMMERCE_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/ecommerce",
+  },
 };
 
 export default function EcommercePage() {

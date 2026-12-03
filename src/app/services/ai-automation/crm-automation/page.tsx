@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: CRM_AUTOMATION_CONTENT.seo.title,
   description: CRM_AUTOMATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/crm-automation",
+  },
 };
 
 export default function CrmAutomationPage() {

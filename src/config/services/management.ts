@@ -79,7 +79,7 @@ export const MANAGEMENT_SERVICE_CONFIG: ManagementServiceConfig = {
     title: 'Google Ads Campaign Management & Performance Governance | Brivya Solutions',
     description:
       'We manage your Google Ads campaigns with careful budget oversight, strategic adjustments, and continuous performance evaluation.',
-    canonical: 'https://brivya.com/services/google-ads/management',
+    canonical: 'https://www.brivyasols.live/services/google-ads/management',
   },
   hero: {
     tag: 'CAMPAIGN GOVERNANCE & OPTIMIZATION',

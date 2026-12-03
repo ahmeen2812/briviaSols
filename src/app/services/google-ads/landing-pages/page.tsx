@@ -14,6 +14,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: LANDING_PAGES_CONTENT.seo.title,
   description: LANDING_PAGES_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/landing-pages",
+  },
 };
 
 export default function LandingPagesOptimizationPage() {

@@ -195,7 +195,7 @@ export function ProductsHero() {
                 dy="-7"
               >
                 <textPath href="#products-hero-track-top" startOffset="12%">
-                  BRIVIA SOLUTIONS · SAAS PLATFORMS · DIGITAL TOOLS · SUBSCRIPTION SYSTEMS ·
+                  BRIVYA SOLUTIONS · SAAS PLATFORMS · DIGITAL TOOLS · SUBSCRIPTION SYSTEMS ·
                 </textPath>
               </text>
             </g>
@@ -232,7 +232,7 @@ export function ProductsHero() {
           ref={kickerRef}
           className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0A5FD7]"
         >
-          BRIVIA SOLUTIONS · DIGITAL PRODUCTS
+          BRIVYA SOLUTIONS · DIGITAL PRODUCTS
         </p>
 
         <h1
@@ -305,7 +305,7 @@ export function ProductsHero() {
           className="mt-7 max-w-[600px] font-sans text-[14.5px] font-normal leading-[1.72] tracking-[-0.005em] text-[#4C5D73] sm:mt-8 sm:text-[16.5px]"
         >
           We build our own software platforms, operational utilities, and
-          downloadable toolkits inside Brivia Solutions—starting from recurring
+          downloadable toolkits inside Brivya Solutions—starting from recurring
           problems real teams face, then shaping calm tools that earn their keep.
         </p>
 

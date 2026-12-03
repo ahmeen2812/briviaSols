@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: GMAIL_ADDIN_CONTENT.seo.title,
   description: GMAIL_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-addons/gmail",
+  },
 };
 
 export default function GmailAddinPage() {

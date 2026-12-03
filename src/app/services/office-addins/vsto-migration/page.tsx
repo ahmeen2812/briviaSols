@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: VSTO_MIGRATION_CONTENT.seo.title,
   description: VSTO_MIGRATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/office-addins/vsto-migration",
+  },
 };
 
 export default function VstoMigrationPage() {

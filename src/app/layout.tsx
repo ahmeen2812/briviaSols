@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   applicationName: "Brivya Solutions",
   keywords: [
     "Brivya Solutions",
+    "Brivya Solutions official",
+    "brivyasols.live",
+    "www.brivyasols.live",
     "Ahmed Touqeer Raan",
     "Ahmed Touqeer",
     "Touqeer Raan",
@@ -46,9 +49,6 @@ export const metadata: Metadata = {
   ],
   creator: "Ahmed Touqeer Raan",
   publisher: "Brivya Solutions",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
@@ -82,6 +82,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@brivyasolutions",
     creator: "@ahmedtouqeerr",
     title: "Brivya Solutions | Digital Products, Ads & AI Automation",
     description:

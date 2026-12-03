@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: RETARGETING_STRATEGY_CONTENT.seo.title,
   description: RETARGETING_STRATEGY_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/retargeting",
+  },
 };
 
 export default function RetargetingStrategyPage() {

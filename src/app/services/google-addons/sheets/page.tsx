@@ -5,6 +5,9 @@ import { OfficeServicePageTemplate } from "@/components/services/office-template
 export const metadata: Metadata = {
   title: SHEETS_ADDIN_CONTENT.seo.title,
   description: SHEETS_ADDIN_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-addons/sheets",
+  },
 };
 
 export default function SheetsAddinPage() {

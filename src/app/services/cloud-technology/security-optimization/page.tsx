@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: SECURITY_OPTIMIZATION_CONTENT.seo.title,
   description: SECURITY_OPTIMIZATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/cloud-technology/security-optimization",
+  },
 };
 
 export default function SecurityOptimizationPage() {

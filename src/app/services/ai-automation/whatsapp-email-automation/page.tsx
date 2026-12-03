@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: WHATSAPP_EMAIL_AUTOMATION_CONTENT.seo.title,
   description: WHATSAPP_EMAIL_AUTOMATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/ai-automation/whatsapp-email",
+  },
 };
 
 export default function WhatsappEmailAutomationPage() {

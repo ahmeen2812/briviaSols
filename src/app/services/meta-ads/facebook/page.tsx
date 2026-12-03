@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: FACEBOOK_ADS_CONTENT.seo.title,
   description: FACEBOOK_ADS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/facebook",
+  },
 };
 
 export default function FacebookAdsPage() {

@@ -5,6 +5,9 @@ import { ServicePageTemplate } from "@/components/services/template/ServicePageT
 export const metadata: Metadata = {
   title: AUDIENCE_OPTIMIZATION_CONTENT.seo.title,
   description: AUDIENCE_OPTIMIZATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/meta-ads/audience-optimization",
+  },
 };
 
 export default function AudienceOptimizationPage() {

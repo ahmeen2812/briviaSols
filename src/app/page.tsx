@@ -9,9 +9,25 @@ export const metadata: Metadata = {
   title:
     "Brivya Solutions | Web Development, Google & Meta Ads, AI Automation & Add-ons",
   description:
-    "Brivya Solutions — led by CEO Ahmed Touqeer Raan — designs custom websites & SaaS platforms, scales Google Ads & Meta Ads, automates workflows with AI, and builds Office & Google add-ons.",
+    "Official site of Brivya Solutions (brivyasols.live) — founded by CEO Ahmed Touqeer Raan & COO Aqsa Imran. Custom websites & SaaS, Google & Meta Ads, AI automation, and Workspace add-ons.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title:
+      "Brivya Solutions | Web Development, Google & Meta Ads, AI Automation & Add-ons",
+    description:
+      "Official digital engineering & growth agency led by CEO Ahmed Touqeer Raan — building websites, SaaS platforms, AI workflows, and paid acquisition systems.",
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@brivyasolutions",
+    creator: "@ahmedtouqeerr",
+    title: "Brivya Solutions | Custom Websites, Ads & AI Automation",
+    description:
+      "Official digital engineering & growth agency led by Founder & CEO Ahmed Touqeer Raan.",
   },
 };
 

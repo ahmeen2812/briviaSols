@@ -3,31 +3,43 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { ProductsPageClient } from "@/components/products/ProductsPageClient";
 import { getProductsCatalogData } from "@/lib/productsLoader";
-import { SITE_URL } from "@/lib/seoSchema";
+import { buildProductsPageJsonLd, SITE_URL } from "@/lib/seoSchema";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Digital Products | Brivia Solutions",
+  title: "Digital Products | Brivya Solutions",
   description:
-    "Explore original software platforms, subscription products, productivity utilities, and digital toolkits crafted by Brivia Solutions.",
+    "Explore original software platforms, subscription products, productivity utilities, and digital toolkits crafted by Brivya Solutions.",
   alternates: {
-    canonical: `${SITE_URL}/products`,
+    canonical: "/products",
   },
   openGraph: {
-    title: "Digital Products | Brivia Solutions",
+    title: "Digital Products | Brivya Solutions",
     description:
-      "Brivia Solutions designs and builds original SaaS platforms, subscription applications, digital tools, and downloadable software kits.",
+      "Brivya Solutions designs and builds original SaaS platforms, subscription applications, digital tools, and downloadable software kits.",
     url: `${SITE_URL}/products`,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@brivyasolutions",
+    title: "Digital Products | Brivya Solutions",
+    description:
+      "Original SaaS platforms, productivity utilities, and software toolkits engineered by Brivya Solutions.",
   },
 };
 
 export default function ProductsPage() {
   const catalog = getProductsCatalogData();
+  const productsJsonLd = buildProductsPageJsonLd();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsJsonLd) }}
+      />
       <ProductsPageClient catalog={catalog} />
       <Footer />
     </>

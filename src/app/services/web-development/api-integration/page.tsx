@@ -13,6 +13,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: API_INTEGRATION_CONTENT.seo.title,
   description: API_INTEGRATION_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/api-integration",
+  },
 };
 
 export default function ApiIntegrationPage() {

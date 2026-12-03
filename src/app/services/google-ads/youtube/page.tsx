@@ -14,6 +14,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: YOUTUBE_ADS_CONTENT.seo.title,
   description: YOUTUBE_ADS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/google-ads/youtube",
+  },
 };
 
 export default function YouTubeAdsPage() {

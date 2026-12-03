@@ -14,6 +14,9 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: SAAS_PRODUCTS_CONTENT.seo.title,
   description: SAAS_PRODUCTS_CONTENT.seo.description,
+  alternates: {
+    canonical: "/services/web-development/saas-products",
+  },
 };
 
 export default function SaasProductsPage() {

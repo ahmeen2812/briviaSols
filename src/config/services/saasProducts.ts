@@ -72,7 +72,7 @@ export interface SaasProductsContentConfig {
 
 export const SAAS_PRODUCTS_CONTENT: SaasProductsContentConfig = {
   seo: {
-    title: "SaaS Product Development | Brivia Solutions",
+    title: "SaaS Product Development | Brivya Solutions",
     description:
       "From your first product idea to a platform ready for paying customers. MVP development, user management, and scalable cloud architectures.",
   },
@@ -80,9 +80,9 @@ export const SAAS_PRODUCTS_CONTENT: SaasProductsContentConfig = {
     heading: "SaaS Product Development",
     tagline: "From your first product idea to a platform ready for paying customers.",
     description:
-      "Building a SaaS product takes more than getting the features right. You need a clear starting point, a smooth experience for new customers, and a system that can evolve as your business grows. At Brivia Solutions, we help founders and businesses develop SaaS products with the essentials in place—from user onboarding and subscription management to product administration and long-term growth.",
+      "Building a SaaS product takes more than getting the features right. You need a clear starting point, a smooth experience for new customers, and a system that can evolve as your business grows. At Brivya Solutions, we help founders and businesses develop SaaS products with the essentials in place—from user onboarding and subscription management to product administration and long-term growth.",
     imagePath: "/images/services/web-development/saas-product-illustration.png",
-    imageAlt: "Brivia Solutions SaaS Product Development Architecture Illustration",
+    imageAlt: "Brivya Solutions SaaS Product Development Architecture Illustration",
   },
   challengesIntro: {
     heading: "Building a SaaS Product Comes With Real Challenges",

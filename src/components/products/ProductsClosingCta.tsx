@@ -100,7 +100,7 @@ export function ProductsClosingCta() {
               dy="-7"
             >
               <textPath href="#products-cta-minimal-top" startOffset="12%">
-                BRIVIA SOLUTIONS · DIGITAL PRODUCTS · BUILT TO LAST ·
+                BRIVYA SOLUTIONS · DIGITAL PRODUCTS · BUILT TO LAST ·
               </textPath>
             </text>
           </g>
@@ -119,7 +119,7 @@ export function ProductsClosingCta() {
                 dy="-7"
               >
                 <textPath href="#products-cta-minimal-bottom" startOffset="48%">
-                  USEFUL SOFTWARE · CONSIDERED DESIGN · BRIVIA SOLUTIONS ·
+                  USEFUL SOFTWARE · CONSIDERED DESIGN · BRIVYA SOLUTIONS ·
                 </textPath>
               </text>
             </g>
