@@ -68,12 +68,12 @@ export const SITE_CONTACT: SiteContactConfig = {
       "Direct communication with our technical team. Inquiries reviewed within 24 hours.",
   },
   presence: {
-    primaryLocation: "Global Remote Studio",
-    operatingHubs: "Engineering Hubs in Dubai & London",
+    primaryLocation: "Sargodha, Pakistan",
+    operatingHubs: "Sargodha, Punjab, Pakistan",
     businessHours:
       process.env.NEXT_PUBLIC_CONTACT_HOURS?.trim() ||
-      "Mon – Fri · 9:00 AM – 6:00 PM UTC+4",
-    timeZone: "Gulf Standard Time (GST / UTC+4)",
+      "Mon – Fri · 9:00 AM – 6:00 PM PKT (UTC+5)",
+    timeZone: "Pakistan Standard Time (PKT / UTC+5)",
     engagementModel: "Serving international enterprise and growth clients worldwide.",
   },
   socials: {

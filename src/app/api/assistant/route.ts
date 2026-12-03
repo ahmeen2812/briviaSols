@@ -141,7 +141,7 @@ function buildSmartFallback(query: string): string {
   }
 
   if (/(team|founder|ceo|coo|ahmed|aqsa|about|who)/.test(q)) {
-    return `Brivya Solutions is led by Ahmed Touqeer Raan (Founder & CEO — full-stack, AI agents, Office & Google add-ons) and Aqsa Imran (Co-Founder & COO — Google Ads & Meta Ads). We operate globally (${SITE_CONTACT.presence.businessHours}).`;
+    return `Brivya Solutions is led by Ahmed Touqeer Raan (Founder & CEO — full-stack, AI agents, Office & Google add-ons) and Aqsa Imran (Co-Founder & COO — Google Ads & Meta Ads). Based in Sargodha, Pakistan, we serve clients globally (${SITE_CONTACT.presence.businessHours}).`;
   }
 
   if (/(price|cost|quote|budget|call|book|meeting|contact|email|phone|whatsapp)/.test(q)) {

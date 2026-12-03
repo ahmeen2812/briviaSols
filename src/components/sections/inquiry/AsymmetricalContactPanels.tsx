@@ -241,7 +241,7 @@ export const AsymmetricalContactPanels: React.FC = () => {
                 </div>
                 <div>
                   <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[#64748B]">
-                    Studio Hubs
+                    Location
                   </span>
                   <span className="font-sans text-sm font-semibold text-[#06162C]">
                     {presence.operatingHubs}

@@ -73,6 +73,12 @@ export function buildOrganizationJsonLd() {
     ],
     email: SITE_CONTACT.channels.email,
     telephone: SITE_CONTACT.channels.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Sargodha",
+      addressRegion: "Punjab",
+      addressCountry: "PK",
+    },
     founder: {
       "@id": `${SITE_URL}/#ahmed-toqeer-r`,
     },
