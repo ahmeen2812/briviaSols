@@ -91,9 +91,9 @@ export interface AboutPageContentConfig {
 
 export const ABOUT_CONTENT: AboutPageContentConfig = {
   seo: {
-    title: "About Brivya Solutions — Leadership & Team | Ahmed Touqeer Raan (CEO)",
+    title: "About Brivya Solutions — Leadership, Engineering & Growth Team",
     description:
-      "Meet Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, Co-Founder & COO Aqsa Imran, and our digital growth team.",
+      "Meet the Brivya Solutions team in Sargodha, Pakistan — led by Founder & CEO Ahmed Touqeer Raan and Co-Founder & COO Aqsa Imran, specializing in Web Development, Google & Meta Ads, AI Automation, and Workspace Add-ons.",
   },
   hero: {
     headlineLine1: "Great work is never",

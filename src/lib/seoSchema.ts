@@ -112,8 +112,16 @@ export function buildAhmedFounderJsonLd() {
   return {
     "@type": "Person",
     "@id": `${SITE_URL}/#ahmed-toqeer-r`,
+    identifier: "ahmed-touqeer-raan",
     name: ahmed?.name ?? "Ahmed Touqeer Raan",
-    alternateName: ["Ahmed Touqeer", "Touqeer Raan", "Ahmed Raan"],
+    alternateName: [
+      "ahmedtouqeerr",
+      "ahmedtouqeerraan",
+      "ahmeen2812",
+      "Ahmed Touqeer",
+      "Touqeer Raan",
+      "Ahmed Raan",
+    ],
     givenName: "Ahmed",
     additionalName: "Touqeer",
     familyName: "Raan",
@@ -287,8 +295,6 @@ export function buildAboutPageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(),
-      buildAhmedFounderJsonLd(),
       ...(aqsa ? [aqsa] : []),
       ...(samavia ? [samavia] : []),
       ...(raheela ? [raheela] : []),
@@ -298,9 +304,9 @@ export function buildAboutPageJsonLd() {
         "@type": "AboutPage",
         "@id": `${SITE_URL}/about#page`,
         url: `${SITE_URL}/about`,
-        name: "About Brivya Solutions — Ahmed Touqeer Raan (CEO) & Leadership",
+        name: "About Brivya Solutions — Leadership, Engineering & Growth Team",
         description:
-          "Leadership profile of Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, alongside Co-Founder & COO Aqsa Imran, Samavia Arshad, Raheela Ahsan, Mudassar Hussain, and Abdul Aleem Arshad.",
+          "Meet the Brivya Solutions leadership and engineering team led by Founder & CEO Ahmed Touqeer Raan and Co-Founder & COO Aqsa Imran.",
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"),
@@ -310,7 +316,7 @@ export function buildAboutPageJsonLd() {
           caption: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
         },
         mainEntity: {
-          "@id": `${SITE_URL}/#ahmed-toqeer-r`,
+          "@id": `${SITE_URL}/#organization`,
         },
         about: {
           "@id": `${SITE_URL}/#organization`,
@@ -341,7 +347,6 @@ export function buildProductsPageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/products#collection`,
@@ -367,7 +372,6 @@ export function buildContactPageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(),
       {
         "@type": "ContactPage",
         "@id": `${SITE_URL}/start-project#page`,
@@ -433,19 +437,19 @@ export function buildCeoProfilePageJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(),
-      buildAhmedFounderJsonLd(),
       {
         "@type": "ProfilePage",
         "@id": `${ceoUrl}#profile`,
         url: ceoUrl,
+        dateCreated: "2026-12-03T00:00:00+05:00",
+        dateModified: "2026-12-04T22:50:00+05:00",
         name: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
         description:
           "Official leadership profile of Ahmed Touqeer Raan, Founder & Chief Executive Officer (CEO) of Brivya Solutions — software architect specializing in full-stack & frontend development, MERN stack, AI agents, AI automation, Google Workspace add-ons, and Microsoft Office add-ins.",
         primaryImageOfPage: portraitUrl,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#organization` },
-        mainEntity: { "@id": `${SITE_URL}/#ahmed-toqeer-r` },
+        mainEntity: buildAhmedFounderJsonLd(),
       },
       {
         "@type": "BreadcrumbList",
@@ -463,7 +467,6 @@ export function buildWorkPageJsonLd(pageTitle: string, pageDescription: string) 
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLd(),
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/work#collection`,

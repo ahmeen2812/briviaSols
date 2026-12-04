@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: ABOUT_CONTENT.seo.title,
     description: ABOUT_CONTENT.seo.description,
     url: "/about",
-    type: "profile",
+    type: "website",
     images: [
       {
         url: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg",

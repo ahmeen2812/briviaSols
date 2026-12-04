@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     type: "profile",
     firstName: "Ahmed",
     lastName: "Touqeer Raan",
+    username: "ahmedtouqeerr",
     title: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
     description:
       "Founder & Chief Executive Officer (CEO) of Brivya Solutions — software architect building SaaS platforms, AI automation workflows, and Google & Microsoft Workspace extensions.",
