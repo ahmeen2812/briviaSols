@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     url: "/leadership/ahmed-touqeer-raan",
     images: [
       {
-        url: "/images/team/Ahmed Touqeer Raan.png",
+        url: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png",
         width: 960,
         height: 1200,
-        alt: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
+        alt: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
       },
     ],
   },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Ahmed Touqeer Raan — Founder & CEO | Brivya Solutions",
     description:
       "Official profile of Ahmed Touqeer Raan, Founder & Chief Executive Officer of Brivya Solutions.",
-    images: ["/images/team/Ahmed Touqeer Raan.png"],
+    images: ["/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"],
   },
 };
 
@@ -95,32 +95,37 @@ export default function AhmedTouqeerRaanProfilePage() {
         {/* Main Editorial Profile Card */}
         <article className="rounded-3xl border border-[#DCE5F2] bg-white p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-24px_rgba(7,54,109,0.12)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Portrait & Verified Profiles Column */}
+            {/* Portrait & Official Social Profiles Column */}
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
-              <div className="relative w-full max-w-[380px] aspect-[4/5] overflow-hidden rounded-2xl border border-[#DCE5F2] bg-[#F8FAFC]">
-                {hasImage ? (
-                  <Image
-                    src={ceo.image}
-                    alt={ceo.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 380px"
-                    className="object-contain object-center"
-                    style={{ objectPosition: ceo.imagePosition }}
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center font-sans text-3xl font-bold text-[#0A5FD7]">
-                    ATR
-                  </div>
-                )}
-              </div>
+              <figure className="w-full max-w-[380px]">
+                <div className="relative w-full aspect-[4/5] overflow-hidden rounded-2xl border border-[#DCE5F2] bg-[#F8FAFC]">
+                  {hasImage ? (
+                    <Image
+                      src={ceo.image}
+                      alt={ceo.imageAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 90vw, 380px"
+                      className="object-contain object-center"
+                      style={{ objectPosition: ceo.imagePosition }}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-sans text-3xl font-bold text-[#0A5FD7]">
+                      ATR
+                    </div>
+                  )}
+                </div>
+                <figcaption className="mt-2.5 text-center font-mono text-[11px] text-[#64748B]">
+                  Ahmed Touqeer Raan — Founder &amp; CEO of Brivya Solutions
+                </figcaption>
+              </figure>
 
-              <div className="mt-6 w-full max-w-[380px] rounded-2xl border border-[#E2EAF4] bg-[#F8FAFC] p-5">
+              <div className="mt-5 w-full max-w-[380px] rounded-2xl border border-[#E2EAF4] bg-[#F8FAFC] p-5">
                 <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0A5FD7]">
-                  Official Profiles
+                  Official Social Profiles
                 </p>
                 <p className="mt-1 font-sans text-xs text-[#64748B]">
-                  Connect with {ceo.name} across verified networks.
+                  Connect with {ceo.name} across official social channels.
                 </p>
                 <div className="mt-3">
                   <SocialLinksRow
@@ -198,6 +203,46 @@ export default function AhmedTouqeerRaanProfilePage() {
             </div>
           </div>
         </article>
+
+        {/* AI & Search-Readable Executive Summary */}
+        <section
+          aria-labelledby="executive-summary-heading"
+          className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-7">
+            <h2
+              id="executive-summary-heading"
+              className="font-sans text-lg font-bold text-[#06162C]"
+            >
+              Leadership &amp; Engineering Responsibility
+            </h2>
+            <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#4C5D73]">
+              Ahmed Touqeer Raan founded {SITE_CONTACT.companyName} in {SITE_CONTACT.presence.primaryLocation} and serves as Chief Executive Officer alongside Co-Founder &amp; COO Aqsa Imran, overseeing software architecture, custom Next.js and MERN platforms, AI agents, workflow automation, and Workspace extensions for international clients.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#DCE5F2] bg-white p-6 sm:p-7">
+            <h2 className="font-sans text-lg font-bold text-[#06162C]">
+              About {SITE_CONTACT.companyName}
+            </h2>
+            <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#4C5D73]">
+              Headquartered in {SITE_CONTACT.presence.operatingHubs} ({SITE_CONTACT.presence.businessHours}), {SITE_CONTACT.companyName} delivers Web Development, Google Ads, Meta Ads, AI &amp; Business Automation, Cloud Solutions, Microsoft Office Add-ins, and Google Workspace Add-ons. Contact{" "}
+              <a
+                href={`mailto:${SITE_CONTACT.channels.email}`}
+                className="font-medium text-[#0A5FD7] hover:underline"
+              >
+                {SITE_CONTACT.channels.email}
+              </a>{" "}
+              or{" "}
+              <a
+                href={`tel:${SITE_CONTACT.channels.phone.replace(/\s+/g, "")}`}
+                className="font-medium text-[#0A5FD7] hover:underline"
+              >
+                {SITE_CONTACT.channels.phone}
+              </a>
+              .
+            </p>
+          </div>
+        </section>
       </div>
 
       <Footer />
