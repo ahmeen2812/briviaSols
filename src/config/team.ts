@@ -155,9 +155,8 @@ export const teamMembers: readonly TeamMember[] = [
     gender: "male",
     isPlaceholder: false,
 
-    image: "/images/team/Ahmed Touqeer Raan.png",
-    imageAlt:
-      "Ahmed Touqeer Raan, Founder & Chief Executive Officer (CEO) at Brivya Solutions",
+    image: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png",
+    imageAlt: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
     imagePosition: "50% 20%",
 
     experience: "Nearly 5 years in software engineering & digital products",
