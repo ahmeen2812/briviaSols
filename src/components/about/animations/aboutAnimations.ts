@@ -768,21 +768,19 @@ export function initLeadershipFounderTimeline(
       },
     });
 
-    // Stage 1 — Pure GPU-composited portrait reveal (zero filter blur / clipPath repaints)
+    // Stage 1 — Pure GPU-composited portrait reveal (never sets visibility:hidden on founder portraits for crawlers)
     tl.fromTo(
       targets.maskWrapper,
       {
         x: slideX,
-        y: 22,
-        scale: 0.97,
-        autoAlpha: 0,
+        y: 18,
+        scale: 0.985,
       },
       {
         x: 0,
         y: 0,
         scale: 1,
-        autoAlpha: 1,
-        duration: 0.78,
+        duration: 0.72,
         ease: "power3.out",
         force3D: true,
         clearProps: "transform,willChange",
