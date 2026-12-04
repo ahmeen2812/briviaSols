@@ -106,7 +106,7 @@ export function buildAhmedFounderJsonLd() {
   const ahmed = teamMembers.find((member) => member.id === "ahmed-toqeer-r");
   const activeVerifiedSocials = getMemberVerifiedSocials(ahmed);
   const portraitUrl = toAbsoluteAssetUrl(
-    ahmed?.image ?? "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"
+    ahmed?.image ?? "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"
   );
 
   return {
@@ -142,6 +142,8 @@ export function buildAhmedFounderJsonLd() {
       "@type": "ImageObject",
       url: portraitUrl,
       contentUrl: portraitUrl,
+      width: 1200,
+      height: 1600,
       caption: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
     },
     description:
@@ -299,7 +301,14 @@ export function buildAboutPageJsonLd() {
         name: "About Brivya Solutions — Ahmed Touqeer Raan (CEO) & Leadership",
         description:
           "Leadership profile of Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, alongside Co-Founder & COO Aqsa Imran, Samavia Arshad, Raheela Ahsan, Mudassar Hussain, and Abdul Aleem Arshad.",
-        primaryImageOfPage: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"),
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"),
+          contentUrl: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"),
+          width: 1200,
+          height: 1600,
+          caption: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
+        },
         mainEntity: {
           "@id": `${SITE_URL}/#ahmed-toqeer-r`,
         },
@@ -418,7 +427,7 @@ export function buildCaseStudyJsonLd(project: {
 export function buildCeoProfilePageJsonLd() {
   const ceoUrl = `${SITE_URL}/leadership/ahmed-touqeer-raan`;
   const portraitUrl = toAbsoluteAssetUrl(
-    "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"
+    "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"
   );
 
   return {
