@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     url: "/leadership/ahmed-touqeer-raan",
     images: [
       {
-        url: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png",
-        width: 960,
-        height: 1200,
+        url: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
       },
     ],
@@ -55,7 +55,11 @@ export const metadata: Metadata = {
     title: "Ahmed Touqeer Raan — Founder & CEO | Brivya Solutions",
     description:
       "Official profile of Ahmed Touqeer Raan, Founder & Chief Executive Officer of Brivya Solutions.",
-    images: ["/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"],
+    images: ["/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"],
+  },
+  other: {
+    thumbnail:
+      "https://www.brivyasols.live/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg",
   },
 };
 
