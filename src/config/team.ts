@@ -155,7 +155,7 @@ export const teamMembers: readonly TeamMember[] = [
     gender: "male",
     isPlaceholder: false,
 
-    image: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png",
+    image: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg",
     imageAlt: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
     imagePosition: "50% 20%",
 
