@@ -44,7 +44,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_CONTACT.companyName,
-    alternateName: ["Brivya", "Brivya Tech Studio"],
+    alternateName: ["Brivya Tech Studio"],
     url: SITE_URL,
     mainEntityOfPage: SITE_URL,
     slogan: "We build digital products. We acquire customers. We automate growth.",
@@ -106,7 +106,7 @@ export function buildAhmedFounderJsonLd() {
   const ahmed = teamMembers.find((member) => member.id === "ahmed-toqeer-r");
   const activeVerifiedSocials = getMemberVerifiedSocials(ahmed);
   const portraitUrl = toAbsoluteAssetUrl(
-    ahmed?.image ?? "/images/team/Ahmed Touqeer Raan.png"
+    ahmed?.image ?? "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"
   );
 
   return {
@@ -299,7 +299,7 @@ export function buildAboutPageJsonLd() {
         name: "About Brivya Solutions — Ahmed Touqeer Raan (CEO) & Leadership",
         description:
           "Leadership profile of Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions, alongside Co-Founder & COO Aqsa Imran, Samavia Arshad, Raheela Ahsan, Mudassar Hussain, and Abdul Aleem Arshad.",
-        primaryImageOfPage: toAbsoluteAssetUrl("/images/team/Ahmed Touqeer Raan.png"),
+        primaryImageOfPage: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"),
         mainEntity: {
           "@id": `${SITE_URL}/#ahmed-toqeer-r`,
         },
@@ -417,7 +417,9 @@ export function buildCaseStudyJsonLd(project: {
 
 export function buildCeoProfilePageJsonLd() {
   const ceoUrl = `${SITE_URL}/leadership/ahmed-touqeer-raan`;
-  const portraitUrl = toAbsoluteAssetUrl("/images/team/Ahmed Touqeer Raan.png");
+  const portraitUrl = toAbsoluteAssetUrl(
+    "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"
+  );
 
   return {
     "@context": "https://schema.org",
