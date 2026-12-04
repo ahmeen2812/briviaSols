@@ -56,6 +56,7 @@ export const TeamImageFrame: React.FC<TeamImageFrameProps> = ({
           fill
           unoptimized
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           sizes={sizes}
           onError={() => setHasLoadError(true)}
           style={fitMode === "cover" ? { objectPosition } : undefined}
