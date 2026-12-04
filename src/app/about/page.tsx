@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/images/team/Ahmed Touqeer Raan.png",
+        url: "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png",
         width: 960,
         height: 1200,
-        alt: "Ahmed Touqeer Raan, Founder & CEO of Brivya Solutions",
+        alt: "Ahmed Touqeer Raan, Founder and CEO of Brivya Solutions",
       },
     ],
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     creator: "@ahmedtouqeerr",
     title: ABOUT_CONTENT.seo.title,
     description: ABOUT_CONTENT.seo.description,
-    images: ["/images/team/Ahmed Touqeer Raan.png"],
+    images: ["/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"],
   },
 };
 
