@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
       images: [
-        toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"),
+        toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"),
         toAbsoluteAssetUrl("/images/team/aqsa-imran.jpg"),
         toAbsoluteAssetUrl("/images/team/samavia.jpeg"),
         toAbsoluteAssetUrl("/images/team/raheela-ahsan.jpg"),
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
       images: [
-        toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.png"),
+        toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"),
       ],
     },
     {
