@@ -157,15 +157,19 @@ export default function RootLayout({
           }
         `}</style>
 
-        {/* Google Tag (Google Ads Verification & Tracking Base) */}
+        {/* Google Tag & Google Ads Conversion Tracking (GTM-PMB2PGHL + AW-18461273358) */}
         <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PMB2PGHL"
         />
         <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18461273358"
+        />
+        <script
           id="google-tag-init"
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-18461273358');`,
           }}
         />
       </head>
