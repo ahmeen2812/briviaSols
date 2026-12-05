@@ -156,6 +156,18 @@ export default function RootLayout({
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           }
         `}</style>
+
+        {/* Google Tag (Google Ads Verification & Tracking Base) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PMB2PGHL"
+        />
+        <script
+          id="google-tag-init"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
+          }}
+        />
       </head>
       <body className="min-h-screen bg-[#F4F7FC] font-sans text-[#06162C]">
         {/* Global Organization, CEO Knowledge-Graph & Sitelink Navigation Schema */}
