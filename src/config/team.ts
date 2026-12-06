@@ -197,7 +197,7 @@ export const teamMembers: readonly TeamMember[] = [
       },
       instagram: {
         enabled: true,
-        url: "https://www.instagram.com/ahmedtouqeerraan?lqvp=dGp6NGY1M2lwYTNm",
+        url: "https://www.instagram.com/ahmedtouqeerraan/",
       },
       tiktok: {
         enabled: true,
