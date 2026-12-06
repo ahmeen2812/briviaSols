@@ -108,6 +108,7 @@ export function buildAhmedFounderJsonLd() {
   const portraitUrl = toAbsoluteAssetUrl(
     ahmed?.image ?? "/images/team/ahmed-touqeer-raan-brivya-solutions-ceo.jpg"
   );
+  const portraitCaption = "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions";
 
   return {
     "@type": "Person",
@@ -146,14 +147,31 @@ export function buildAhmedFounderJsonLd() {
     },
     url: `${SITE_URL}/leadership/ahmed-touqeer-raan`,
     mainEntityOfPage: `${SITE_URL}/leadership/ahmed-touqeer-raan`,
-    image: {
+    image: [
+      { url: portraitUrl, width: 1200, height: 1600 },
+      {
+        url: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo-1x1.jpg"),
+        width: 1200,
+        height: 1200,
+      },
+      {
+        url: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo-4x3.jpg"),
+        width: 1200,
+        height: 900,
+      },
+      {
+        url: toAbsoluteAssetUrl("/images/team/ahmed-touqeer-raan-brivya-solutions-ceo-16x9.jpg"),
+        width: 1200,
+        height: 675,
+      },
+    ].map(({ url, width, height }) => ({
       "@type": "ImageObject",
-      url: portraitUrl,
-      contentUrl: portraitUrl,
-      width: 1200,
-      height: 1600,
-      caption: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
-    },
+      url,
+      contentUrl: url,
+      width,
+      height,
+      caption: portraitCaption,
+    })),
     description:
       ahmed?.shortBio ??
       "Founder & CEO of Brivya Solutions — full-stack, frontend & MERN architect leading software engineering, AI agents, AI automation, and Google & Microsoft add-on systems.",
@@ -442,7 +460,7 @@ export function buildCeoProfilePageJsonLd() {
         "@id": `${ceoUrl}#profile`,
         url: ceoUrl,
         dateCreated: "2026-12-03T00:00:00+05:00",
-        dateModified: "2026-12-04T22:50:00+05:00",
+        dateModified: "2026-12-06T17:18:00+05:00",
         name: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
         description:
           "Official leadership profile of Ahmed Touqeer Raan, Founder & Chief Executive Officer (CEO) of Brivya Solutions — software architect specializing in full-stack & frontend development, MERN stack, AI agents, AI automation, Google Workspace add-ons, and Microsoft Office add-ins.",
