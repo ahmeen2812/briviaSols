@@ -78,6 +78,7 @@ export const FOOTER_CATEGORIES: readonly FooterCategory[] = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Founder & CEO", href: "/leadership/ahmed-touqeer-raan" },
       { label: "Work", href: "/work" },
       { label: "Products", href: "/products" },
       { label: "Contact", href: "/contact" },
