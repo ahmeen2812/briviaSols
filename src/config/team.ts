@@ -208,6 +208,10 @@ export const teamMembers: readonly TeamMember[] = [
         url: "https://www.facebook.com/ahmedtouqeerraan",
       },
       ...EMPTY_EXTRA_SOCIALS,
+      portfolio: {
+        enabled: true,
+        url: "https://www.ahmedtouqeerraan.website/",
+      },
     },
     displayOrder: 1,
   },
@@ -320,7 +324,7 @@ export const teamMembers: readonly TeamMember[] = [
       },
       ...EMPTY_EXTRA_SOCIALS,
     },
-    displayOrder: 1,
+    displayOrder: 4,
   },
 
   // ===========================================================================
@@ -436,7 +440,7 @@ export const teamMembers: readonly TeamMember[] = [
   {
     id: "abdul-aleem-arshad",
     name: "Abdul Aleem Arshad",
-    role: "Junior Front-End Web Developer",
+    role: " Front-End Web Developer",
     category: "employee",
     gender: "male",
     isPlaceholder: false,
@@ -482,7 +486,7 @@ export const teamMembers: readonly TeamMember[] = [
       },
       ...EMPTY_EXTRA_SOCIALS,
     },
-    displayOrder: 4,
+    displayOrder: 1,
   },
 ];
 
@@ -564,3 +568,8 @@ export function getMemberInitials(name: string): string {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
 }
+
+
+
+
+

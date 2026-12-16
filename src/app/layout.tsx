@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Ahmed Touqeer Raan",
-      url: "https://www.linkedin.com/in/ahmed-touqeer-raan-4105503a7/",
+      url: "https://www.ahmedtouqeerraan.website/",
     },
   ],
   creator: "Ahmed Touqeer Raan",

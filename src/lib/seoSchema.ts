@@ -460,7 +460,7 @@ export function buildCeoProfilePageJsonLd() {
         "@id": `${ceoUrl}#profile`,
         url: ceoUrl,
         dateCreated: "2026-12-03T00:00:00+05:00",
-        dateModified: "2026-12-06T17:18:00+05:00",
+        dateModified: "2026-12-07T23:55:00+05:00",
         name: "Ahmed Touqeer Raan — Founder & CEO of Brivya Solutions",
         description:
           "Official leadership profile of Ahmed Touqeer Raan, Founder & Chief Executive Officer (CEO) of Brivya Solutions — software architect specializing in full-stack & frontend development, MERN stack, AI agents, AI automation, Google Workspace add-ons, and Microsoft Office add-ins.",

@@ -140,6 +140,26 @@ export default function AhmedTouqeerRaanProfilePage() {
                   />
                 </div>
               </div>
+
+              {ceo.socials.portfolio.enabled && ceo.socials.portfolio.url ? (
+                <div className="mt-4 w-full max-w-[380px] rounded-2xl border border-[#DCE5F2] bg-[#F8FAFC] p-5">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0A5FD7]">
+                    Official Personal Website &amp; Portfolio
+                  </p>
+                  <p className="mt-1 font-sans text-xs leading-relaxed text-[#64748B]">
+                    Explore software engineering projects, architecture case studies, and personal profile by {ceo.name}:
+                  </p>
+                  <a
+                    href={ceo.socials.portfolio.url}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold text-[#0A5FD7] hover:underline break-all"
+                  >
+                    <span>{ceo.socials.portfolio.url}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              ) : null}
             </div>
 
             {/* Executive Biography & Credentials Column */}
